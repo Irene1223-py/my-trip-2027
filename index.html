@@ -1,0 +1,4277 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2027 北海道雪國漫遊 9日8夜 (1/31 – 2/8)｜日系繪本行程手冊</title>
+    <!-- Google Fonts: Huninn (粉圓體) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Huninn&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              huninn: ['"Huninn"', "sans-serif"],
+            },
+            colors: {
+              washi: "#FFFCF6",
+              ink: "#3E3A39",
+              coral: "#F2A497",
+              yamabuki: "#F6D27A",
+              mizu: "#A8D3E6",
+              wakatake: "#B9DAA5",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* 全域和紙底色與極細微SVG點狀和紙質感（純平塗、無漸層） */
+      body {
+        background-color: #fffcf6;
+        background-image: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='6' cy='8' r='0.9' fill='%233E3A39' fill-opacity='0.06'/%3E%3Ccircle cx='22' cy='19' r='0.8' fill='%23F2A497' fill-opacity='0.14'/%3E%3Ccircle cx='14' cy='28' r='0.7' fill='%23A8D3E6' fill-opacity='0.16'/%3E%3C/svg%3E");
+        color: #3e3a39;
+        font-family:
+          "Huninn",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* 日系繪本核心框線與硬邊手繪陰影 */
+      .ehon-card {
+        background-color: #fffcf6;
+        border: 3px solid #3e3a39;
+        border-radius: 24px;
+        box-shadow: 4px 4px 0px #3e3a39;
+      }
+
+      .ehon-card-sm {
+        border: 3px solid #3e3a39;
+        border-radius: 20px;
+        box-shadow: 3px 3px 0px #3e3a39;
+      }
+
+      .ehon-btn {
+        border: 3px solid #3e3a39;
+        border-radius: 9999px;
+        box-shadow: 3px 3px 0px #3e3a39;
+        transition:
+          transform 0.12s ease,
+          box-shadow 0.12s ease,
+          background-color 0.15s ease;
+      }
+
+      .ehon-btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0px #3e3a39;
+      }
+
+      .ehon-pill {
+        border: 3px solid #3e3a39;
+        border-radius: 9999px;
+      }
+
+      /* 頂部方塊分頁樣式（上方手繪線條圖示 ＋ 下方文字） */
+      .top-tab-item {
+        border: 2.5px solid transparent;
+        border-radius: 16px;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease,
+          transform 0.12s ease;
+      }
+
+      .top-tab-item.active {
+        background-color: #f6d27a;
+        border-color: #3e3a39;
+        box-shadow: 2px 2px 0px #3e3a39;
+      }
+
+      .top-tab-item:not(.active):hover {
+        background-color: rgba(246, 210, 122, 0.3);
+      }
+
+      /* 隱藏橫向捲動條但保留滑動功能 */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* 繪本微動畫 */
+      @keyframes gentleFloat {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+
+      @keyframes gentleWobble {
+        0%,
+        100% {
+          transform: rotate(-2deg);
+        }
+        50% {
+          transform: rotate(2.5deg);
+        }
+      }
+
+      @keyframes snowDrift {
+        0%,
+        100% {
+          transform: translateY(0px) scale(1);
+        }
+        50% {
+          transform: translateY(4px) scale(1.08);
+        }
+      }
+
+      @keyframes trainChug {
+        0%,
+        100% {
+          transform: translateX(0px);
+        }
+        50% {
+          transform: translateX(3px);
+        }
+      }
+
+      @keyframes popBounce {
+        0% {
+          opacity: 0;
+          transform: translateY(10px) scale(0.98);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0px) scale(1);
+        }
+      }
+
+      .anim-float {
+        animation: gentleFloat 3.4s ease-in-out infinite;
+      }
+      .anim-wobble {
+        transform-origin: center bottom;
+        animation: gentleWobble 2.8s ease-in-out infinite;
+      }
+      .anim-snow {
+        animation: snowDrift 3s ease-in-out infinite;
+      }
+      .anim-train {
+        animation: trainChug 2.4s ease-in-out infinite;
+      }
+      .anim-pop {
+        animation: popBounce 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .anim-float,
+        .anim-wobble,
+        .anim-snow,
+        .anim-train,
+        .anim-pop {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen pb-14 selection:bg-yamabuki selection:text-ink">
+    <!-- 1. 頂端固定分頁選單（6 大分頁：首頁、行程、美食、清單、記帳、資訊） -->
+    <header class="sticky top-0 z-40 bg-washi border-b-[3px] border-ink">
+      <nav aria-label="主分頁導航" class="max-w-2xl mx-auto px-2 sm:px-3 py-2">
+        <div class="grid grid-cols-6 gap-1 sm:gap-1.5">
+          <!-- 分頁 1：首頁 -->
+          <button
+            type="button"
+            data-tab="home"
+            onclick="switchTab('home')"
+            class="top-tab-item active flex flex-col items-center justify-center py-1.5 px-0.5 text-ink cursor-pointer"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="w-5 h-5 sm:w-6 sm:h-6 mb-0.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <line x1="12" y1="2" x2="12" y2="4" />
+              <line x1="12" y1="20" x2="12" y2="22" />
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+              <line x1="2" y1="12" x2="4" y2="12" />
+              <line x1="20" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="19.07" x2="6.34" y2="17.66" />
+              <line x1="17.66" y1="6.34" x2="19.07" y2="4.93" />
+            </svg>
+            <span class="text-[11px] sm:text-sm font-bold leading-tight"
+              >首頁</span
+            >
+          </button>
+
+          <!-- 分頁 2：行程 -->
+          <button
+            type="button"
+            data-tab="itinerary"
+            onclick="switchTab('itinerary')"
+            class="top-tab-item flex flex-col items-center justify-center py-1.5 px-0.5 text-ink cursor-pointer"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="w-5 h-5 sm:w-6 sm:h-6 mb-0.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="4" width="18" height="17" rx="3" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+              <circle cx="8" cy="15" r="1" fill="currentColor" />
+              <circle cx="12" cy="15" r="1" fill="currentColor" />
+              <circle cx="16" cy="15" r="1" fill="currentColor" />
+            </svg>
+            <span class="text-[11px] sm:text-sm font-bold leading-tight"
+              >行程</span
+            >
+          </button>
+
+          <!-- 分頁 3：美食 -->
+          <button
+            type="button"
+            data-tab="food"
+            onclick="switchTab('food')"
+            class="top-tab-item flex flex-col items-center justify-center py-1.5 px-0.5 text-ink cursor-pointer"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="w-5 h-5 sm:w-6 sm:h-6 mb-0.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 11h16a1 1 0 0 1 1 1v.5a7.5 7.5 0 0 1-7.5 7.5h-3A7.5 7.5 0 0 1 3 12.5V12a1 1 0 0 1 1-1Z"
+              />
+              <path d="M7 20h10" />
+              <path d="M6 7h12" />
+              <path d="M9 4v7" />
+              <path d="M13 4v7" />
+            </svg>
+            <span class="text-[11px] sm:text-sm font-bold leading-tight"
+              >美食</span
+            >
+          </button>
+
+          <!-- 分頁 4：清單 -->
+          <button
+            type="button"
+            data-tab="checklist"
+            onclick="switchTab('checklist')"
+            class="top-tab-item flex flex-col items-center justify-center py-1.5 px-0.5 text-ink cursor-pointer"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="w-5 h-5 sm:w-6 sm:h-6 mb-0.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="4" y="4" width="16" height="16" rx="3" />
+              <polyline points="8.5 12.5 11 15 16 9.5" />
+            </svg>
+            <span class="text-[11px] sm:text-sm font-bold leading-tight"
+              >清單</span
+            >
+          </button>
+
+          <!-- 分頁 5：記帳 -->
+          <button
+            type="button"
+            data-tab="expense"
+            onclick="switchTab('expense')"
+            class="top-tab-item flex flex-col items-center justify-center py-1.5 px-0.5 text-ink cursor-pointer"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="w-5 h-5 sm:w-6 sm:h-6 mb-0.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="6" width="18" height="14" rx="3" />
+              <path d="M16 13h5" />
+              <circle cx="16.5" cy="13" r="1" fill="currentColor" />
+              <path d="M6 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span class="text-[11px] sm:text-sm font-bold leading-tight"
+              >記帳</span
+            >
+          </button>
+
+          <!-- 分頁 6：資訊 -->
+          <button
+            type="button"
+            data-tab="info"
+            onclick="switchTab('info')"
+            class="top-tab-item flex flex-col items-center justify-center py-1.5 px-0.5 text-ink cursor-pointer"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="w-5 h-5 sm:w-6 sm:h-6 mb-0.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <line x1="12" y1="11" x2="12" y2="16" />
+              <circle cx="12" cy="8" r="0.8" fill="currentColor" />
+            </svg>
+            <span class="text-[11px] sm:text-sm font-bold leading-tight"
+              >資訊</span
+            >
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="max-w-2xl mx-auto px-4 pt-5">
+      <!-- ============================================================ -->
+      <!-- 分頁一：首頁 (Hero 主視覺 + 日本時間 + 出發倒數 + 快速匯率計算) -->
+      <!-- ============================================================ -->
+      <section id="panel-home" class="tab-panel space-y-6 anim-pop">
+        <!-- 頂部標題與日本即時時間列 -->
+        <div class="flex items-baseline justify-between px-1">
+          <h2 class="text-2xl font-bold tracking-wide">首頁</h2>
+          <div class="text-sm sm:text-base font-bold flex items-center gap-1.5">
+            <span class="text-ink/80">日本時間</span>
+            <span
+              id="japanTimeDisplay"
+              class="text-lg sm:text-xl tracking-wider"
+              >--:--</span
+            >
+          </div>
+        </div>
+
+        <!-- 主視覺卡片 -->
+        <div class="ehon-card p-5 sm:p-6 bg-washi relative overflow-hidden">
+          <!-- 自繪北海道冬季繪本主視覺 SVG 插圖 -->
+          <div
+            class="rounded-[20px] border-[3px] border-ink bg-mizu/35 p-2 sm:p-3"
+          >
+            <svg
+              viewBox="0 0 640 270"
+              class="w-full h-auto block"
+              role="img"
+              aria-label="北海道冬季繪本插圖：札幌電視塔、雪人、JR列車與企鵝"
+            >
+              <!-- 背景純平塗遠山 -->
+              <path
+                d="M-10 215 L115 95 L225 215 Z"
+                fill="#FFFCF6"
+                stroke="#3E3A39"
+                stroke-width="3"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M85 124 L115 95 L146 127 L128 134 L115 122 L102 135 Z"
+                fill="#A8D3E6"
+                stroke="#3E3A39"
+                stroke-width="3"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M415 215 L525 105 L650 215 Z"
+                fill="#FFFCF6"
+                stroke="#3E3A39"
+                stroke-width="3"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M495 135 L525 105 L558 138 L538 144 L525 132 L511 145 Z"
+                fill="#A8D3E6"
+                stroke="#3E3A39"
+                stroke-width="3"
+                stroke-linejoin="round"
+              />
+
+              <!-- 飄雪圓點與六角雪花 -->
+              <g class="anim-snow">
+                <circle
+                  cx="62"
+                  cy="48"
+                  r="6"
+                  fill="#FFFCF6"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <circle
+                  cx="195"
+                  cy="36"
+                  r="5"
+                  fill="#FFFCF6"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <circle
+                  cx="430"
+                  cy="42"
+                  r="6"
+                  fill="#FFFCF6"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <circle
+                  cx="585"
+                  cy="58"
+                  r="5"
+                  fill="#FFFCF6"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <g stroke="#3E3A39" stroke-width="3" stroke-linecap="round">
+                  <line x1="255" y1="56" x2="255" y2="76" />
+                  <line x1="245" y1="66" x2="265" y2="66" />
+                  <line x1="248" y1="59" x2="262" y2="73" />
+                  <line x1="262" y1="59" x2="248" y2="73" />
+                </g>
+                <g stroke="#3E3A39" stroke-width="3" stroke-linecap="round">
+                  <line x1="392" y1="74" x2="392" y2="90" />
+                  <line x1="384" y1="82" x2="400" y2="82" />
+                </g>
+              </g>
+
+              <!-- 札幌電視塔 -->
+              <g class="anim-float">
+                <line
+                  x1="320"
+                  y1="18"
+                  x2="320"
+                  y2="46"
+                  stroke="#3E3A39"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="320"
+                  cy="16"
+                  r="5"
+                  fill="#F6D27A"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <polygon
+                  points="304,88 336,88 362,215 278,215"
+                  fill="#F2A497"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+                <polygon
+                  points="320,115 339,198 301,198"
+                  fill="#FFFCF6"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+                <line
+                  x1="292"
+                  y1="158"
+                  x2="348"
+                  y2="158"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <rect
+                  x="288"
+                  y="64"
+                  width="64"
+                  height="26"
+                  rx="10"
+                  fill="#F6D27A"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <rect
+                  x="296"
+                  y="46"
+                  width="48"
+                  height="18"
+                  rx="8"
+                  fill="#F2A497"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <circle
+                  cx="320"
+                  cy="77"
+                  r="9"
+                  fill="#FFFCF6"
+                  stroke="#3E3A39"
+                  stroke-width="2.5"
+                />
+                <polyline
+                  points="320,72 320,77 324,77"
+                  fill="none"
+                  stroke="#3E3A39"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+              </g>
+
+              <!-- 雪地地面 -->
+              <path
+                d="M-5 215 Q160 202 320 214 Q480 225 645 212 L645 275 L-5 275 Z"
+                fill="#FFFCF6"
+                stroke="#3E3A39"
+                stroke-width="3"
+              />
+
+              <!-- 左側：JR 北海道特急列車 -->
+              <g class="anim-train">
+                <line
+                  x1="22"
+                  y1="224"
+                  x2="232"
+                  y2="224"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="34"
+                  y="176"
+                  width="182"
+                  height="44"
+                  rx="16"
+                  fill="#FFFCF6"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <rect x="37" y="198" width="176" height="9" fill="#B9DAA5" />
+                <rect x="37" y="207" width="176" height="6" fill="#F6D27A" />
+                <line
+                  x1="35"
+                  y1="198"
+                  x2="215"
+                  y2="198"
+                  stroke="#3E3A39"
+                  stroke-width="2.5"
+                />
+                <rect
+                  x="52"
+                  y="183"
+                  width="24"
+                  height="12"
+                  rx="5"
+                  fill="#A8D3E6"
+                  stroke="#3E3A39"
+                  stroke-width="2.5"
+                />
+                <rect
+                  x="86"
+                  y="183"
+                  width="24"
+                  height="12"
+                  rx="5"
+                  fill="#A8D3E6"
+                  stroke="#3E3A39"
+                  stroke-width="2.5"
+                />
+                <rect
+                  x="120"
+                  y="183"
+                  width="24"
+                  height="12"
+                  rx="5"
+                  fill="#A8D3E6"
+                  stroke="#3E3A39"
+                  stroke-width="2.5"
+                />
+                <rect
+                  x="154"
+                  y="183"
+                  width="24"
+                  height="12"
+                  rx="5"
+                  fill="#A8D3E6"
+                  stroke="#3E3A39"
+                  stroke-width="2.5"
+                />
+                <circle
+                  cx="203"
+                  cy="190"
+                  r="5"
+                  fill="#F6D27A"
+                  stroke="#3E3A39"
+                  stroke-width="2.5"
+                />
+                <circle cx="66" cy="222" r="7" fill="#3E3A39" />
+                <circle cx="102" cy="222" r="7" fill="#3E3A39" />
+                <circle cx="152" cy="222" r="7" fill="#3E3A39" />
+                <circle cx="188" cy="222" r="7" fill="#3E3A39" />
+              </g>
+
+              <!-- 右側：可愛雪人 -->
+              <g class="anim-wobble">
+                <circle
+                  cx="436"
+                  cy="212"
+                  r="26"
+                  fill="#FFFCF6"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <circle
+                  cx="436"
+                  cy="174"
+                  r="19"
+                  fill="#FFFCF6"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <line
+                  x1="412"
+                  y1="202"
+                  x2="394"
+                  y2="190"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="460"
+                  y1="202"
+                  x2="478"
+                  y2="190"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="418"
+                  y="188"
+                  width="36"
+                  height="9"
+                  rx="4.5"
+                  fill="#F2A497"
+                  stroke="#3E3A39"
+                  stroke-width="2.5"
+                />
+                <rect
+                  x="442"
+                  y="194"
+                  width="9"
+                  height="16"
+                  rx="4"
+                  fill="#F2A497"
+                  stroke="#3E3A39"
+                  stroke-width="2.5"
+                />
+                <rect
+                  x="423"
+                  y="143"
+                  width="26"
+                  height="15"
+                  rx="5"
+                  fill="#A8D3E6"
+                  stroke="#3E3A39"
+                  stroke-width="2.5"
+                />
+                <line
+                  x1="417"
+                  y1="158"
+                  x2="455"
+                  y2="158"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <circle cx="430" cy="171" r="2.3" fill="#3E3A39" />
+                <circle cx="442" cy="171" r="2.3" fill="#3E3A39" />
+                <polygon
+                  points="436,174 446,177 436,180"
+                  fill="#F6D27A"
+                  stroke="#3E3A39"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </g>
+
+              <!-- 最右側：旭山小企鵝 -->
+              <g class="anim-wobble">
+                <ellipse
+                  cx="534"
+                  cy="238"
+                  rx="8"
+                  ry="4.5"
+                  fill="#F6D27A"
+                  stroke="#3E3A39"
+                  stroke-width="2.5"
+                />
+                <ellipse
+                  cx="556"
+                  cy="238"
+                  rx="8"
+                  ry="4.5"
+                  fill="#F6D27A"
+                  stroke="#3E3A39"
+                  stroke-width="2.5"
+                />
+                <rect
+                  x="524"
+                  y="176"
+                  width="42"
+                  height="62"
+                  rx="21"
+                  fill="#3E3A39"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <rect
+                  x="531"
+                  y="194"
+                  width="28"
+                  height="40"
+                  rx="14"
+                  fill="#FFFCF6"
+                />
+                <ellipse
+                  cx="521"
+                  cy="208"
+                  rx="6"
+                  ry="15"
+                  transform="rotate(14 521 208)"
+                  fill="#3E3A39"
+                />
+                <ellipse
+                  cx="569"
+                  cy="208"
+                  rx="6"
+                  ry="15"
+                  transform="rotate(-14 569 208)"
+                  fill="#3E3A39"
+                />
+                <circle cx="538" cy="187" r="2.5" fill="#FFFCF6" />
+                <circle cx="552" cy="187" r="2.5" fill="#FFFCF6" />
+                <polygon
+                  points="541,191 549,191 545,197"
+                  fill="#F6D27A"
+                  stroke="#3E3A39"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+              </g>
+            </svg>
+          </div>
+
+          <!-- 標籤藥丸列 -->
+          <div class="flex flex-wrap items-center gap-2 mt-4">
+            <span class="ehon-pill bg-coral/45 px-3 py-0.5 text-xs font-bold">
+              札幌・旭川・小樽・定山溪
+            </span>
+            <span
+              class="ehon-pill bg-wakatake/65 px-3 py-0.5 text-xs font-bold"
+            >
+              冬季雪祭之旅
+            </span>
+          </div>
+
+          <!-- 主標題與日期 -->
+          <div class="mt-3 space-y-1">
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+              北海道雪國漫遊
+            </h1>
+            <p class="text-sm sm:text-base text-ink/90 font-bold">
+              2027.01.31 (日) – 02.08 (一) ・ 9日8夜
+            </p>
+          </div>
+
+          <!-- 出發倒數方格 -->
+          <div class="mt-4">
+            <div id="countdownGrid" class="grid grid-cols-4 gap-2.5">
+              <div
+                class="bg-yamabuki border-[2.5px] border-ink rounded-2xl py-2.5 px-1 text-center shadow-[2px_2px_0px_#3E3A39]"
+              >
+                <div id="cd-days" class="text-xl sm:text-2xl font-bold">--</div>
+                <div class="text-xs mt-0.5">日</div>
+              </div>
+              <div
+                class="bg-washi border-[2.5px] border-ink rounded-2xl py-2.5 px-1 text-center shadow-[2px_2px_0px_#3E3A39]"
+              >
+                <div id="cd-hours" class="text-xl sm:text-2xl font-bold">
+                  --
+                </div>
+                <div class="text-xs mt-0.5">時</div>
+              </div>
+              <div
+                class="bg-washi border-[2.5px] border-ink rounded-2xl py-2.5 px-1 text-center shadow-[2px_2px_0px_#3E3A39]"
+              >
+                <div id="cd-mins" class="text-xl sm:text-2xl font-bold">--</div>
+                <div class="text-xs mt-0.5">分</div>
+              </div>
+              <div
+                class="bg-washi border-[2.5px] border-ink rounded-2xl py-2.5 px-1 text-center shadow-[2px_2px_0px_#3E3A39]"
+              >
+                <div id="cd-secs" class="text-xl sm:text-2xl font-bold">--</div>
+                <div class="text-xs mt-0.5">秒</div>
+              </div>
+            </div>
+            <p id="countdownLabel" class="text-xs text-ink/80 mt-2.5">
+              距離 HX692 香港起飛 (01/31 09:15)
+            </p>
+          </div>
+        </div>
+
+        <!-- 首頁快速計算日元對港元小工具容器（由 JS 渲染） -->
+        <div id="homeFxCalculatorHost"></div>
+
+        <!-- 首頁摘要航班資訊卡 -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-lg font-bold flex items-center gap-1.5">
+              <span>✈️</span>
+              <span>航班資訊</span>
+            </h3>
+            <button
+              type="button"
+              onclick="switchTab('info')"
+              class="text-xs font-bold underline"
+            >
+              查看完整資訊 ➔
+            </button>
+          </div>
+
+          <div class="ehon-card p-4 bg-coral/25 space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="ehon-pill bg-washi px-2.5 py-0.5"
+                >去程 01/31 (日)</span
+              >
+              <span>HX692 直航</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div>
+                <div class="text-2xl font-bold">09:15</div>
+                <div class="text-xs">HKG 香港</div>
+              </div>
+              <div class="flex-1 flex flex-col items-center px-2">
+                <span class="text-xs mb-1">4h45m</span>
+                <div
+                  class="w-full border-t-[2.5px] border-dashed border-ink"
+                ></div>
+              </div>
+              <div class="text-right">
+                <div class="text-2xl font-bold">15:00</div>
+                <div class="text-xs">CTS 新千歲</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 首頁必吃餐廳口袋名單快捷入口 -->
+        <div
+          class="ehon-card p-4 bg-yamabuki/30 flex items-center justify-between gap-3"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-2xl shrink-0" aria-hidden="true">🍜</span>
+            <div class="min-w-0">
+              <div class="text-sm sm:text-base font-bold">
+                北海道必吃餐廳口袋名單
+              </div>
+              <div class="text-xs text-ink/80 truncate">
+                湯咖哩、成吉思汗烤肉、海鮮丼、甜點（支援一鍵排入行程）
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="switchTab('food')"
+            class="ehon-btn bg-coral px-3.5 py-1.5 text-xs font-bold shrink-0"
+          >
+            查看美食 ➔
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 分頁二：行程 (每日日期切換 + 時間軸(含地址/地圖/編輯/新增) + 當日消費) -->
+      <!-- ============================================================ -->
+      <section id="panel-itinerary" class="tab-panel hidden space-y-5 anim-pop">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-2xl font-bold">每日行程</h2>
+          <span class="ehon-pill bg-coral px-3 py-0.5 text-xs font-bold"
+            >1/31 – 2/8</span
+          >
+        </div>
+
+        <!-- 排入通知 Banner（從美食分頁一鍵排入時顯示） -->
+        <div
+          id="itineraryNoticeBanner"
+          class="hidden ehon-card-sm bg-wakatake/65 px-4 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold"
+        >
+          <span id="itineraryNoticeText">已排入餐廳！</span>
+          <button
+            type="button"
+            onclick="hideItineraryNotice()"
+            class="px-2 py-0.5 rounded-full border-2 border-ink bg-washi text-xs"
+          >
+            知道了
+          </button>
+        </div>
+
+        <div class="ehon-card p-4 sm:p-6 bg-washi">
+          <!-- 交通方式圖例 -->
+          <div class="flex flex-wrap gap-1.5 mb-3 text-[11px]">
+            <span
+              class="px-2.5 py-0.5 rounded-full border-2 border-ink bg-coral font-bold"
+              >✈️ 直航飛機</span
+            >
+            <span
+              class="px-2.5 py-0.5 rounded-full border-2 border-ink bg-mizu font-bold"
+              >🚃 JR 特急 / 快速</span
+            >
+            <span
+              class="px-2.5 py-0.5 rounded-full border-2 border-ink bg-wakatake font-bold"
+              >🚌 接駁 / 路線巴士</span
+            >
+            <span
+              class="px-2.5 py-0.5 rounded-full border-2 border-ink bg-yamabuki font-bold"
+              >🚇 地下鐵 / 步行</span
+            >
+          </div>
+
+          <!-- 橫向可滑動日期藥丸按鈕 (Day 1 – Day 9) -->
+          <div
+            id="dayTabs"
+            role="tablist"
+            aria-label="選擇行程日期"
+            class="flex gap-2 overflow-x-auto no-scrollbar py-2 px-0.5"
+          >
+            <!-- 由 JS 動態生成 Day 1 ~ Day 9 按鈕 -->
+          </div>
+
+          <!-- 當日行程內容展示區 -->
+          <div id="dayContent" class="mt-3">
+            <!-- 由 JS 動態渲染時間軸、地址/地圖連結、新增/編輯表單與每日手繪徽章 -->
+          </div>
+
+          <!-- 當日消費紀錄內嵌模組 -->
+          <div
+            id="dayExpenseSection"
+            class="mt-6 pt-5 border-t-[3px] border-dashed border-ink"
+          >
+            <!-- 由 JS 動態渲染當日消費小計、新增表單與明細 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 分頁三：美食 (必吃餐廳口袋名單 - 支援一鍵排入某天行程)         -->
+      <!-- ============================================================ -->
+      <section id="panel-food" class="tab-panel hidden space-y-5 anim-pop">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-2xl font-bold">必吃餐廳清單</h2>
+          <span class="ehon-pill bg-coral px-3 py-0.5 text-xs font-bold"
+            >可一鍵排入行程</span
+          >
+        </div>
+
+        <!-- 地區篩選與新增按鈕卡片 -->
+        <div class="ehon-card p-4 sm:p-5 bg-washi space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl" aria-hidden="true">🍴</span>
+              <div>
+                <h3 class="text-base sm:text-lg font-bold">
+                  想吃就去・隨心美食地圖
+                </h3>
+                <p class="text-xs text-ink/80">
+                  可依地區篩選、新增餐廳，或一鍵排入指定某天行程
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="toggleAddRestaurantForm()"
+              id="toggleAddRestBtn"
+              class="ehon-btn bg-yamabuki hover:bg-coral px-3.5 py-1.5 text-xs font-bold shrink-0"
+            >
+              ＋ 新增餐廳
+            </button>
+          </div>
+
+          <!-- 地區篩選藥丸列 -->
+          <div
+            id="foodAreaFilters"
+            class="flex gap-1.5 overflow-x-auto no-scrollbar py-1"
+          >
+            <!-- 由 JS 動態生成地區篩選按鈕 -->
+          </div>
+
+          <!-- 新增 / 編輯餐廳折疊表單 -->
+          <form
+            id="restaurantForm"
+            onsubmit="handleRestaurantSubmit(event)"
+            class="hidden ehon-card-sm bg-yamabuki/25 p-3.5 space-y-2.5"
+          >
+            <div class="flex items-center justify-between">
+              <span id="restFormTitle" class="text-xs font-bold"
+                >➕ 新增必吃餐廳</span
+              >
+              <button
+                type="button"
+                onclick="closeRestaurantForm()"
+                class="text-xs underline font-bold"
+              >
+                收起
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input
+                type="text"
+                id="rest-NameInput"
+                required
+                maxlength="60"
+                placeholder="店名（例如：湯咖哩 GARAKU）"
+                class="bg-washi border-[2.5px] border-ink rounded-full px-3.5 py-1.5 text-xs sm:text-sm focus:outline-none focus:bg-yamabuki/25"
+              />
+              <div class="grid grid-cols-2 gap-1.5">
+                <select
+                  id="rest-AreaInput"
+                  aria-label="選擇地區"
+                  class="bg-washi border-[2.5px] border-ink rounded-full px-3 py-1.5 text-xs sm:text-sm font-bold focus:outline-none"
+                >
+                  <option value="札幌">📍 札幌</option>
+                  <option value="小樽">📍 小樽</option>
+                  <option value="旭川">📍 旭川</option>
+                  <option value="千歲/機場">📍 千歲/機場</option>
+                  <option value="定山溪">📍 定山溪</option>
+                  <option value="其他">📍 其他</option>
+                </select>
+                <select
+                  id="rest-CategoryInput"
+                  aria-label="選擇料理類型"
+                  class="bg-washi border-[2.5px] border-ink rounded-full px-3 py-1.5 text-xs sm:text-sm font-bold focus:outline-none"
+                >
+                  <option value="湯咖哩">🍛 湯咖哩</option>
+                  <option value="燒肉/成吉思汗">🥩 燒肉/成吉思汗</option>
+                  <option value="海鮮/壽司">🦀 海鮮/壽司</option>
+                  <option value="拉麵">🍜 拉麵</option>
+                  <option value="甜點/咖啡">🍰 甜點/咖啡</option>
+                  <option value="日式料理">🍱 日式料理</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input
+                type="text"
+                id="rest-DishInput"
+                required
+                maxlength="80"
+                placeholder="推薦料理（例如：嫩雞腿蔬菜湯咖哩＋炙燒芝士飯）"
+                class="bg-washi border-[2.5px] border-ink rounded-full px-3.5 py-1.5 text-xs sm:text-sm focus:outline-none focus:bg-yamabuki/25"
+              />
+              <input
+                type="text"
+                id="rest-HoursInput"
+                maxlength="60"
+                placeholder="營業時間 / 預算（選填，如 11:30–21:00・¥1,800）"
+                class="bg-washi border-[2.5px] border-ink rounded-full px-3.5 py-1.5 text-xs sm:text-sm focus:outline-none focus:bg-yamabuki/25"
+              />
+            </div>
+
+            <input
+              type="text"
+              id="rest-AddressInput"
+              required
+              maxlength="100"
+              placeholder="地址（例如：北海道札幌市中央區南2條西2丁目6-1）"
+              class="w-full bg-washi border-[2.5px] border-ink rounded-full px-3.5 py-1.5 text-xs sm:text-sm focus:outline-none focus:bg-yamabuki/25"
+            />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input
+                type="url"
+                id="rest-MapUrlInput"
+                placeholder="Google Maps 網址（留空會自動以店名生成）"
+                class="bg-washi border-[2.5px] border-ink rounded-full px-3.5 py-1.5 text-xs sm:text-sm focus:outline-none focus:bg-yamabuki/25"
+              />
+              <input
+                type="text"
+                id="rest-NoteInput"
+                maxlength="80"
+                placeholder="貼士 / 排隊提醒（選填）"
+                class="bg-washi border-[2.5px] border-ink rounded-full px-3.5 py-1.5 text-xs sm:text-sm focus:outline-none focus:bg-yamabuki/25"
+              />
+            </div>
+
+            <div class="flex justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onclick="closeRestaurantForm()"
+                class="ehon-btn bg-washi px-4 py-1.5 text-xs font-bold"
+              >
+                取消
+              </button>
+              <button
+                type="submit"
+                id="restSubmitBtn"
+                class="ehon-btn bg-coral px-5 py-1.5 text-xs sm:text-sm font-bold"
+              >
+                ＋ 加入口袋名單
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 餐廳卡片列表容器 -->
+        <div id="restaurantListContainer" class="space-y-4">
+          <!-- 由 JS 動態生成餐廳卡片 -->
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 分頁四：清單 (三大隨身打勾清單)                               -->
+      <!-- ============================================================ -->
+      <section id="panel-checklist" class="tab-panel hidden space-y-5 anim-pop">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-2xl font-bold">隨身清單</h2>
+          <span class="ehon-pill bg-wakatake px-3 py-0.5 text-xs font-bold"
+            >自動儲存</span
+          >
+        </div>
+
+        <!-- 清單容器（由 JS 渲染三大清單） -->
+        <div id="checklistContainer" class="space-y-6"></div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 分頁五：記帳 (快速換算 + 全旅程消費總覽 + 事前準備 + 同步)   -->
+      <!-- ============================================================ -->
+      <section id="panel-expense" class="tab-panel hidden space-y-6 anim-pop">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-2xl font-bold">消費記帳</h2>
+          <button
+            type="button"
+            onclick="switchTab('itinerary')"
+            class="ehon-btn bg-yamabuki px-3 py-1 text-xs font-bold"
+          >
+            ＋ 前往行程記帳
+          </button>
+        </div>
+
+        <!-- 記帳分頁快速計算日元對港元容器（由 JS 渲染） -->
+        <div id="expenseFxCalculatorHost"></div>
+
+        <!-- 全旅程消費總覽卡片 -->
+        <div class="ehon-card p-5 bg-washi">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <svg
+                viewBox="0 0 56 48"
+                class="w-11 h-9 shrink-0 anim-wobble"
+                aria-hidden="true"
+              >
+                <rect
+                  x="4"
+                  y="10"
+                  width="36"
+                  height="28"
+                  rx="8"
+                  fill="#F6D27A"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <path
+                  d="M28 19 H42 V29 H28 A5 5 0 0 1 28 19 Z"
+                  fill="#F2A497"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <circle cx="32" cy="24" r="2" fill="#3E3A39" />
+                <circle
+                  cx="44"
+                  cy="34"
+                  r="9"
+                  fill="#B9DAA5"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <text
+                  x="44"
+                  y="38"
+                  text-anchor="middle"
+                  font-size="11"
+                  font-weight="bold"
+                  fill="#3E3A39"
+                >
+                  ¥
+                </text>
+              </svg>
+              <div>
+                <h3 class="text-xl font-bold">全旅程消費總覽</h3>
+                <p class="text-xs">
+                  自動匯總事前準備 ＋ Day 1 – Day 9 所有花費
+                </p>
+              </div>
+            </div>
+
+            <!-- 匯率微調器 -->
+            <div
+              class="ehon-card-sm bg-yamabuki/45 px-3 py-1.5 flex items-center gap-1.5 text-xs"
+            >
+              <span class="font-bold">100 JPY =</span>
+              <input
+                type="number"
+                id="exchangeRateInput"
+                step="0.05"
+                min="0.1"
+                max="50"
+                value="5.1"
+                aria-label="每100日圓兌換港幣匯率"
+                class="w-14 bg-washi border-2 border-ink rounded-xl px-1.5 py-0.5 text-center font-bold focus:outline-none"
+              />
+              <span class="font-bold">HKD</span>
+            </div>
+          </div>
+
+          <!-- 總金額大字儀表板 -->
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="ehon-card-sm bg-mizu/40 p-3.5 text-center">
+              <div class="text-xs font-bold mb-1">折合港幣總計</div>
+              <div
+                id="totalHkdDisplay"
+                class="text-2xl sm:text-3xl font-bold text-ink"
+              >
+                HK$ 0
+              </div>
+              <div
+                id="totalCountDisplay"
+                class="text-[11px] text-ink/80 mt-0.5"
+              >
+                共 0 筆紀錄
+              </div>
+            </div>
+            <div class="ehon-card-sm bg-coral/35 p-3.5 text-center">
+              <div class="text-xs font-bold mb-1">原始日圓總支出</div>
+              <div
+                id="totalJpyDisplay"
+                class="text-2xl sm:text-3xl font-bold text-ink"
+              >
+                ¥ 0
+              </div>
+              <div
+                id="totalDirectHkdDisplay"
+                class="text-[11px] text-ink/80 mt-0.5"
+              >
+                港幣直付：HK$ 0
+              </div>
+            </div>
+          </div>
+
+          <!-- 分類花費進度分佈 -->
+          <div
+            id="categoryBreakdown"
+            class="space-y-2 bg-washi border-[3px] border-ink rounded-2xl p-3.5"
+          >
+            <!-- 由 JS 動態生成各分類統計 -->
+          </div>
+        </div>
+
+        <!-- 事前準備消費紀錄卡片（Day 0） -->
+        <div id="prepExpenseSection" class="ehon-card p-5 bg-washi">
+          <!-- 由 JS 動態渲染事前準備消費小計、新增表單與明細 -->
+        </div>
+
+        <!-- Google 試算表雲端同步面板 -->
+        <div class="ehon-card p-5 bg-mizu/25">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl" aria-hidden="true">☁️</span>
+              <h3 class="text-lg font-bold">Google 試算表同步</h3>
+            </div>
+            <span
+              id="syncStatusBadge"
+              class="ehon-pill bg-washi px-3 py-0.5 text-xs font-bold"
+              >本地自動儲存</span
+            >
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                type="url"
+                id="gasUrlInput"
+                placeholder="貼上 Apps Script Web App 網址 (.../exec)"
+                aria-label="Apps Script Web App 網址"
+                class="flex-1 min-w-0 bg-washi border-[3px] border-ink rounded-full px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:bg-yamabuki/25"
+              />
+              <button
+                type="button"
+                id="syncNowBtn"
+                onclick="syncToGoogleSheets()"
+                class="ehon-btn bg-wakatake hover:bg-yamabuki px-4 py-2 text-xs sm:text-sm font-bold shrink-0"
+              >
+                立即同步
+              </button>
+            </div>
+            <p id="lastSyncTimeText" class="text-[11px] text-ink/80">
+              資料已儲存在此瀏覽器。
+            </p>
+          </div>
+
+          <div
+            class="mt-3 pt-3 border-t-2 border-dashed border-ink/30 flex flex-wrap gap-2"
+          >
+            <button
+              type="button"
+              onclick="exportExpensesCsv()"
+              class="ehon-btn bg-washi hover:bg-yamabuki px-3.5 py-1.5 text-xs font-bold"
+            >
+              📥 下載 CSV
+            </button>
+            <button
+              type="button"
+              onclick="copyExpensesTsv()"
+              class="ehon-btn bg-washi hover:bg-mizu px-3.5 py-1.5 text-xs font-bold"
+            >
+              📋 複製表格
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 分頁六：資訊 (完整航班資訊與住宿資訊)                         -->
+      <!-- ============================================================ -->
+      <section id="panel-info" class="tab-panel hidden space-y-6 anim-pop">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-2xl font-bold">航班與住宿資訊</h2>
+          <span class="ehon-pill bg-mizu px-3 py-0.5 text-xs font-bold"
+            >9日8夜</span
+          >
+        </div>
+
+        <!-- 完整航班資訊卡片 -->
+        <div class="ehon-card p-5 bg-washi">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <svg
+                viewBox="0 0 56 44"
+                class="w-11 h-9 shrink-0 anim-float"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6 26 L22 22 L30 8 L36 9 L31 21 L45 19 L49 14 L52 15 L49 23 L52 29 L48 30 L44 26 L30 28 L34 38 L28 39 L21 28 L7 30 Z"
+                  fill="#A8D3E6"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div>
+                <h3 class="text-xl font-bold">直航航班資訊</h3>
+                <p class="text-xs">香港航空公司 （Hong Kong Airlines）</p>
+              </div>
+            </div>
+            <span
+              class="ehon-pill bg-coral px-3 py-1 text-xs font-bold shrink-0"
+              >直航</span
+            >
+          </div>
+
+          <div class="space-y-3">
+            <!-- 去程 -->
+            <div class="ehon-card-sm bg-mizu/45 p-3.5">
+              <div
+                class="flex items-center justify-between text-xs font-bold mb-1.5"
+              >
+                <span class="ehon-pill bg-washi px-2.5 py-0.5"
+                  >去程｜1月31日（日）</span
+                >
+                <span>HX692・飛行 4h45m</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <div>
+                  <div class="text-xl sm:text-2xl font-bold">09:15</div>
+                  <div class="text-xs">香港 HKG T2</div>
+                </div>
+                <div class="flex-1 flex flex-col items-center px-2">
+                  <span class="text-xs mb-0.5">直飛新千歲</span>
+                  <div
+                    class="w-full border-t-[3px] border-dashed border-ink relative"
+                  >
+                    <span
+                      class="absolute -top-3 left-1/2 -translate-x-1/2 bg-washi px-1.5 text-xs"
+                      >✈️</span
+                    >
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xl sm:text-2xl font-bold">15:00</div>
+                  <div class="text-xs">札幌新千歲 CTS</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 回程 -->
+            <div class="ehon-card-sm bg-coral/40 p-3.5">
+              <div
+                class="flex items-center justify-between text-xs font-bold mb-1.5"
+              >
+                <span class="ehon-pill bg-washi px-2.5 py-0.5"
+                  >回程｜2月8日（一）</span
+                >
+                <span>HB691・飛行 6h20m</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <div>
+                  <div class="text-xl sm:text-2xl font-bold">15:00</div>
+                  <div class="text-xs">札幌新千歲 CTS</div>
+                </div>
+                <div class="flex-1 flex flex-col items-center px-2">
+                  <span class="text-xs mb-0.5">直飛返港</span>
+                  <div
+                    class="w-full border-t-[3px] border-dashed border-ink relative"
+                  >
+                    <span
+                      class="absolute -top-3 left-1/2 -translate-x-1/2 bg-washi px-1.5 text-xs"
+                      >🏠</span
+                    >
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xl sm:text-2xl font-bold">20:40</div>
+                  <div class="text-xs">香港 HKG</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 住宿資訊卡片 -->
+        <div class="ehon-card p-5 bg-washi">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <svg
+                viewBox="0 0 48 48"
+                class="w-10 h-10 shrink-0"
+                aria-hidden="true"
+              >
+                <rect
+                  x="17"
+                  y="6"
+                  width="14"
+                  height="8"
+                  rx="3"
+                  fill="none"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <rect
+                  x="10"
+                  y="13"
+                  width="28"
+                  height="27"
+                  rx="7"
+                  fill="#F6D27A"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <line
+                  x1="18"
+                  y1="13"
+                  x2="18"
+                  y2="40"
+                  stroke="#3E3A39"
+                  stroke-width="2.5"
+                />
+                <line
+                  x1="30"
+                  y1="13"
+                  x2="30"
+                  y2="40"
+                  stroke="#3E3A39"
+                  stroke-width="2.5"
+                />
+                <circle cx="15" cy="42" r="3" fill="#3E3A39" />
+                <circle cx="33" cy="42" r="3" fill="#3E3A39" />
+              </svg>
+              <div>
+                <h3 class="text-xl font-bold">住宿資訊</h3>
+                <p class="text-xs">2027/01/31 – 02/08（連續 8 晚）</p>
+              </div>
+            </div>
+            <span
+              class="ehon-pill bg-yamabuki px-3 py-1 text-xs font-bold shrink-0"
+              >札幌市區</span
+            >
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="ehon-card-sm bg-mizu/35 p-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="ehon-pill bg-mizu px-2.5 py-0.5 text-xs font-bold"
+                  >薄野站</span
+                >
+                <span class="text-xs font-bold">JR / 東西線</span>
+              </div>
+              <div class="text-xs space-y-1 mt-2">
+                <div>• KOKO酒店札幌薄野2nd KOKO HOTEL 札幌すすきの 2nd</div>
+                <div>
+                  • 5-12-1, Minami 6-jo Nishi, 中央區, 064-0806 札幌市, 北海道,
+                  日本
+                </div>
+                <div>• 〒064-0806 北海道札幌中央区南6条西5丁目12-1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 交通票券摘要卡片 -->
+        <div class="ehon-card p-5 bg-wakatake/30">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="text-2xl" aria-hidden="true">🎫</span>
+            <h3 class="text-lg font-bold">行程交通票券</h3>
+          </div>
+          <div class="text-xs sm:text-sm space-y-1.5">
+            <div>
+              •
+              <strong>Day 1 – Day 4：</strong>札幌-富良野區域鐵路周遊券（4日券）
+            </div>
+            <div>
+              • <strong>Day 5 – Day 9：</strong>iPhone Suica / ICOCA 交通卡
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // ==========================================
+      // 0. 頂部分頁切換邏輯 (Tabs)
+      // ==========================================
+      let currentTab = "home";
+
+      function switchTab(tabName) {
+        currentTab = tabName;
+
+        document.querySelectorAll(".top-tab-item").forEach((btn) => {
+          const isTarget = btn.getAttribute("data-tab") === tabName;
+          if (isTarget) {
+            btn.classList.add("active");
+            btn.setAttribute("aria-current", "page");
+          } else {
+            btn.classList.remove("active");
+            btn.removeAttribute("aria-current");
+          }
+        });
+
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          if (panel.id === `panel-${tabName}`) {
+            panel.classList.remove("hidden");
+          } else {
+            panel.classList.add("hidden");
+          }
+        });
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ==========================================
+      // 1. 完整 9 日行程資料（支援 localStorage 儲存、編輯時間、新增臨時景點與刪除）
+      // ==========================================
+      const ITINERARY_STORAGE_KEY = "hokkaido_2027_itinerary_v2";
+
+      const defaultItineraryData = [
+        {
+          day: 1,
+          dateLabel: "1/31 (日)",
+          title: "抵達札幌＋薄野 Check-in",
+          passBadge: "🎫 4 日 JR Pass 第 1 日",
+          passColor: "bg-mizu",
+          summary:
+            "飛抵新千歲機場並換領周遊券、劃定翌日座位，前往薄野酒店辦理入住並於狸小路晚餐補給。",
+          svgIcon: `
+          <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0 anim-float" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/>
+            <path d="M12 36 L26 31 L34 16 L40 17 L35 30 L48 28 L52 22 L55 23 L52 32 L55 38 L51 39 L47 35 L34 37 L38 47 L32 48 L25 37 L13 40 Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+          </svg>`,
+          events: [
+            {
+              id: "d1-e1",
+              time: "09:15 – 15:00",
+              place: "香港 HKG ➔ 札幌新千歲機場 CTS",
+              address: "北海道千歲市美々 新千歲機場國際線航廈",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport",
+              transport: "直航飛機",
+              transportColor: "bg-coral",
+              mustGo: false,
+              tip: "抵達後於 B1 JR 外籍旅客服務處換領 4 日 JR Pass。",
+            },
+            {
+              id: "d1-e2",
+              time: "15:30 – 17:00",
+              place: "前往 KOKO HOTEL 札幌すすきの 2nd 辦理入住",
+              address: "〒064-0806 北海道札幌市中央區南6條西5丁目12-1",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=KOKO+HOTEL+Sapporo+Susukino+2nd",
+              transport: "JR 快速 ＋ 地鐵南北線",
+              transportColor: "bg-mizu",
+              mustGo: false,
+              tip: "搭 JR 快速 Airport 至札幌站轉乘地鐵南北線至薄野站，放下行李與冬衣。",
+            },
+            {
+              id: "d1-e3",
+              time: "18:00 – 21:00",
+              place: "狸小路商店街・湯咖哩／成吉思汗烤肉",
+              address: "北海道札幌市中央區南2條・南3條西1～7丁目",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Tanukikoji+Shopping+Street+Sapporo",
+              transport: "地下鐵 / 步行",
+              transportColor: "bg-yamabuki",
+              mustGo: true,
+              tip: "於藥妝店與戶外用品店採購暖包貼與鞋底防滑冰爪套；晚餐享用湯咖哩或成吉思汗烤羊肉。",
+            },
+          ],
+        },
+        {
+          day: 2,
+          dateLabel: "2/1 (一)",
+          title: "旭川動物園／市區熱身彈性日",
+          passBadge: "🎫 4 日 JR Pass 第 2 日",
+          passColor: "bg-mizu",
+          summary:
+            "視乎體力與天氣彈性選擇：路線 A 搭 JR 特急往旭山動物園看企鵝散步；路線 B 札幌市區＋白色戀人公園輕鬆熱身。",
+          svgIcon: `
+          <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0 anim-wobble" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+            <ellipse cx="26" cy="52" rx="6" ry="3.5" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5"/>
+            <ellipse cx="38" cy="52" rx="6" ry="3.5" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5"/>
+            <rect x="19" y="14" width="26" height="38" rx="13" fill="#3E3A39"/>
+            <rect x="23" y="25" width="18" height="24" rx="9" fill="#FFFCF6"/>
+            <circle cx="28" cy="21" r="2" fill="#FFFCF6"/>
+            <circle cx="36" cy="21" r="2" fill="#FFFCF6"/>
+            <polygon points="29,24 35,24 32,29" fill="#F6D27A"/>
+          </svg>`,
+          events: [
+            {
+              id: "d2-e1",
+              time: "08:30 – 14:30",
+              place: "【路線 A】JR 特急往旭川 ➔ 旭山動物園（企鵝散步）",
+              address: "北海道旭川市東旭川町倉沼",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Asahiyama+Zoo",
+              transport: "JR 特急 ＋ 巴士",
+              transportColor: "bg-mizu",
+              mustGo: true,
+              tip: "早班 JR 特急往旭川站轉路線巴士，11:00 觀看國王企鵝散步，午後可逛旭川拉麵村後返札幌。",
+            },
+            {
+              id: "d2-e2",
+              time: "10:30 – 16:30",
+              place: "【路線 B】市區熱身：札幌站商圈 ＋ 白色戀人公園",
+              address: "北海道札幌市西區宮の沢2條2丁目11-36",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Shiroi+Koibito+Park",
+              transport: "地下鐵東西線",
+              transportColor: "bg-yamabuki",
+              mustGo: false,
+              tip: "若不想太趕，上午先逛大通／札幌站周邊，下午搭東西線往白色戀人公園賞雪景與整點音樂鐘。",
+            },
+            {
+              id: "d2-e3",
+              time: "18:30 – 20:30",
+              place: "札幌市區・薄野／狸小路晚餐",
+              address: "北海道札幌市中央區南4條西3丁目（薄野周邊）",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Susukino+Sapporo",
+              transport: "地下鐵 / 步行",
+              transportColor: "bg-yamabuki",
+              mustGo: false,
+              tip: "早點休息儲備體力，準備翌日 TOMAMU 一日遊。",
+            },
+          ],
+        },
+        {
+          day: 3,
+          dateLabel: "2/2 (二)",
+          title: "TOMAMU 愛絲冰城 1 Day Tour",
+          passBadge: "🚌 TOMAMU 一日團",
+          passColor: "bg-wakatake",
+          summary:
+            "參加星野 TOMAMU 一日團前往度假村，傍晚至晚間重點漫步冬季限定夢幻「愛絲冰城」。",
+          svgIcon: `
+          <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0 anim-float" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/>
+            <path d="M16 44 L24 24 L32 32 L40 20 L48 44 Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="22" cy="18" r="3" fill="#F6D27A" stroke="#3E3A39" stroke-width="2"/>
+            <circle cx="44" cy="16" r="2.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/>
+          </svg>`,
+          events: [
+            {
+              id: "d3-e1",
+              time: "09:30 – 13:00",
+              place: "札幌集合出發 ➔ 星野 TOMAMU 度假村",
+              address: "北海道勇拂郡占冠村字中トマム",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Hoshino+Resorts+TOMAMU",
+              transport: "一日團專車巴士",
+              transportColor: "bg-wakatake",
+              mustGo: false,
+              tip: "依一日團集合時間於札幌指定地點上車，沿途欣賞十勝／占冠雪原風光。",
+            },
+            {
+              id: "d3-e2",
+              time: "13:30 – 16:45",
+              place: "TOMAMU 度假村雪景漫步・霧冰平台／微笑海灘",
+              address: "星野 TOMAMU 度假村內",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Hoshino+Resorts+TOMAMU",
+              transport: "度假村接駁車",
+              transportColor: "bg-wakatake",
+              mustGo: false,
+              tip: "視乎當日天氣與團費包含項目，可搭雲海纜車賞霧冰或於森林餐廳／hotalu street 休憩。",
+            },
+            {
+              id: "d3-e3",
+              time: "17:00 – 21:30",
+              place: "TOMAMU 愛絲冰城（Ice Village）夜間點燈 ➔ 返回札幌",
+              address: "星野 TOMAMU 度假村 愛絲冰城",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Ice+Village+Tomamu",
+              transport: "一日團專車巴士",
+              transportColor: "bg-coral",
+              mustGo: true,
+              tip: "傍晚點燈後參觀冰之教堂、冰之酒吧與冰之溜滑梯；晚上溫度極低務必穿足防寒衣物，隨後隨團返回札幌。",
+            },
+          ],
+        },
+        {
+          day: 4,
+          dateLabel: "2/3 (三)",
+          title: "Snowmobile＋支笏湖冰濤祭",
+          passBadge: "🚌 KKday 1 Day Tour",
+          passColor: "bg-wakatake",
+          summary:
+            "參加 KKday 一日遊體驗雪地電單車穿越雪原，下午前往千歲支笏湖冰濤祭欣賞藍冰與點燈。",
+          svgIcon: `
+          <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0 anim-train" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/>
+            <path d="M14 44 L44 44 L50 38" fill="none" stroke="#3E3A39" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M16 38 L24 26 L40 26 L48 35 L36 38 Z" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="34" y1="26" x2="31" y2="19" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="31" cy="18" r="3" fill="#F6D27A" stroke="#3E3A39" stroke-width="2"/>
+          </svg>`,
+          events: [
+            {
+              id: "d4-e1",
+              time: "09:00 – 12:30",
+              place: "千歲 North Snow Land・Snowmobile 雪地電單車",
+              address: "北海道千歲市蘭越26",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=North+Snow+Land+in+Chitose",
+              transport: "KKday 專車巴士",
+              transportColor: "bg-wakatake",
+              mustGo: true,
+              tip: "跟隨 KKday 一日團出發，在教練帶領下駕駛雪地電單車穿越銀白森林雪原。",
+            },
+            {
+              id: "d4-e2",
+              time: "13:30 – 18:00",
+              place: "千歲・支笏湖冰濤祭（日景藍冰 ＋ 16:30 點燈）",
+              address: "北海道千歲市支笏湖溫泉",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Lake+Shikotsu+Ice+Festival",
+              transport: "KKday 專車巴士",
+              transportColor: "bg-wakatake",
+              mustGo: true,
+              tip: "白天欣賞天然「支笏湖藍」巨型冰雕，16:30 亮燈後觀賞七彩琉璃冰城夜景。",
+            },
+            {
+              id: "d4-e3",
+              time: "18:30 – 20:30",
+              place: "隨團返回札幌市區・自由晚餐",
+              address: "北海道札幌市中央區（札幌站／大通／薄野下車點）",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Susukino+Sapporo",
+              transport: "KKday 專車巴士",
+              transportColor: "bg-wakatake",
+              mustGo: false,
+              tip: "返回市區後於薄野或狸小路享用晚餐。",
+            },
+          ],
+        },
+        {
+          day: 5,
+          dateLabel: "2/4 (四)",
+          title: "札幌雪祭第 1 日・神宮＋雪祭",
+          passBadge: "💳 iPhone Suica / ICOCA 拍卡",
+          passColor: "bg-yamabuki",
+          summary:
+            "第 77 屆札幌雪祭開幕日！上午參拜北海道神宮，下午至夜晚參觀大通公園與薄野冰雕街。",
+          svgIcon: `
+          <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0 anim-float" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/>
+            <path d="M12 20 Q32 25 52 20 L50 26 Q32 30 14 26 Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>
+            <rect x="17" y="32" width="30" height="4.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>
+            <rect x="20" y="25" width="5" height="27" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>
+            <rect x="39" y="25" width="5" height="27" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>
+          </svg>`,
+          events: [
+            {
+              id: "d5-e1",
+              time: "09:30 – 12:00",
+              place: "北海道神宮 ＋ 圓山公園雪道散步",
+              address: "北海道札幌市中央區宮ヶ丘474",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Hokkaido+Jingu",
+              transport: "地下鐵東西線",
+              transportColor: "bg-yamabuki",
+              mustGo: true,
+              tip: "參拜白雪覆蓋的北海道神宮，並在神宮茶屋品嚐現烤限定「六花亭判官餅」。",
+            },
+            {
+              id: "d5-e2",
+              time: "14:00 – 18:30",
+              place: "第 77 屆札幌雪祭開幕・大通公園主會場（1–12 丁目）",
+              address: "北海道札幌市中央區大通西1～12丁目",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Odori+Park+Sapporo",
+              transport: "地下鐵 / 步行",
+              transportColor: "bg-yamabuki",
+              mustGo: true,
+              tip: "下午起依序參觀大通公園巨型雪雕與市民雪雕，入夜後欣賞建築物投影與夜間燈光秀。",
+            },
+            {
+              id: "d5-e3",
+              time: "19:00 – 21:00",
+              place: "札幌雪祭・薄野冰雕會場（すすきの会場）",
+              address: "北海道札幌市中央區南4條～南7條西3・4丁目（站前通）",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Susukino+Site+Sapporo+Snow+Festival",
+              transport: "步行",
+              transportColor: "bg-yamabuki",
+              mustGo: true,
+              tip: "就在薄野酒店旁邊，欣賞晶瑩剔透的冰雕作品與霓虹夜色。",
+            },
+          ],
+        },
+        {
+          day: 6,
+          dateLabel: "2/5 (五)",
+          title: "滑雪日（彈性安排）",
+          passBadge: "🎿 札幌手稻滑雪場",
+          passColor: "bg-coral",
+          summary:
+            "前往札幌手稻滑雪場體驗粉雪，參加新手教練課程並於初級雪道自由滑行（可視體力與 Day 2 彈性對調）。",
+          svgIcon: `
+          <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0 anim-float" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/>
+            <rect x="21" y="10" width="9" height="44" rx="4.5" transform="rotate(-18 25 32)" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/>
+            <rect x="34" y="10" width="9" height="44" rx="4.5" transform="rotate(-18 38 32)" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+            <line x1="16" y1="22" x2="48" y2="42" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+          </svg>`,
+          events: [
+            {
+              id: "d6-e1",
+              time: "08:30 – 09:30",
+              place: "前往「札幌手稻滑雪場（Sapporo Teine）」",
+              address: "北海道札幌市手稻區手稻本町593-3",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Sapporo+Teine+Ski+Resort",
+              transport: "JR ＋ 接駁巴士",
+              transportColor: "bg-mizu",
+              mustGo: false,
+              tip: "搭地鐵至札幌站轉 JR 函館本線至「手稻站」，轉乘 JR 北海道巴士（約 15 分鐘）直達 Olympia 區滑雪中心。",
+            },
+            {
+              id: "d6-e2",
+              time: "10:00 – 15:30",
+              place: "租借全套雪具 ＋ 新手滑雪教練課／初級雪道練習",
+              address: "札幌手稻滑雪場 Olympia 滑雪中心",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Sapporo+Teine+Ski+Resort",
+              transport: "滑雪場體驗",
+              transportColor: "bg-coral",
+              mustGo: true,
+              tip: "領取預約的雪衣、雪板與雪鞋，學習穿脫雪具與基礎煞車技巧後於綠線初級雪道自由滑行。",
+            },
+            {
+              id: "d6-e3",
+              time: "16:30 – 20:00",
+              place: "返回市區・札幌味噌拉麵晚餐放鬆",
+              address: "北海道札幌市中央區南5條西3丁目（元祖札幌拉麵橫丁）",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Ganso+Sapporo+Ramen+Yokocho",
+              transport: "巴士 ＋ JR / 地鐵",
+              transportColor: "bg-wakatake",
+              mustGo: false,
+              tip: "16:30 前搭巴士返手稻站接 JR 回市區，晚餐享用熱騰騰的牛油粟米味噌拉麵。",
+            },
+          ],
+        },
+        {
+          day: 7,
+          dateLabel: "2/6 (六)",
+          title: "小樽運河＋雪燈之路開幕",
+          passBadge: "💳 Suica 拍卡（往返小樽）",
+          passColor: "bg-yamabuki",
+          summary:
+            "中午搭 JR 沿海鐵道往小樽漫步堺町通，傍晚迎接第 29 屆小樽雪燈之路開幕點燈。",
+          svgIcon: `
+          <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0 anim-wobble" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+            <path d="M26 16 L38 16" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+            <rect x="22" y="20" width="20" height="24" rx="8" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/>
+            <path d="M32 26 Q36 32 32 37 Q28 32 32 26 Z" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/>
+            <rect x="20" y="44" width="24" height="6" rx="3" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/>
+          </svg>`,
+          events: [
+            {
+              id: "d7-e1",
+              time: "11:30 – 12:15",
+              place: "札幌站 ➔ JR 小樽站（沿海雪景鐵道）",
+              address: "北海道小樽市稻穗2丁目22-15",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Otaru+Station",
+              transport: "JR 快速列車",
+              transportColor: "bg-mizu",
+              mustGo: false,
+              tip: "搭乘 JR 函館本線快速列車沿石狩灣海岸線前往小樽。",
+            },
+            {
+              id: "d7-e2",
+              time: "12:30 – 16:45",
+              place: "堺町通商店街（北一硝子・北菓樓・六花亭・音樂盒堂）",
+              address: "北海道小樽市堺町",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Sakaimachi+Street+Otaru",
+              transport: "步行",
+              transportColor: "bg-yamabuki",
+              mustGo: false,
+              tip: "品嚐北菓樓夢不思議泡芙、LeTAO 雙層芝士蛋糕，逛玻璃工藝品店與蒸氣鐘。",
+            },
+            {
+              id: "d7-e3",
+              time: "17:00 – 19:30",
+              place: "小樽雪燈之路開幕夜（小樽運河・舊手宮線）",
+              address: "北海道小樽市港町 小樽運河",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Otaru+Canal",
+              transport: "步行",
+              transportColor: "bg-yamabuki",
+              mustGo: true,
+              tip: "17:00 亮燈後漫步小樽運河浮球燭光與舊國鐵手宮線手工雪燈隧道。",
+            },
+            {
+              id: "d7-e4",
+              time: "19:45 – 21:15",
+              place: "小樽壽司屋通晚餐 ➔ 搭 JR 返回札幌",
+              address: "北海道小樽市花園1丁目・稻穗1丁目",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Otaru+Sushiya+Dori",
+              transport: "JR 快速列車",
+              transportColor: "bg-mizu",
+              mustGo: false,
+              tip: "享用小樽握壽司晚餐後搭 JR 返回札幌薄野酒店。",
+            },
+          ],
+        },
+        {
+          day: 8,
+          dateLabel: "2/7 (日)",
+          title: "美食＋購物・大丸藤井 Central",
+          passBadge: "🛍️ 文具控＆伴手禮採買日",
+          passColor: "bg-yamabuki",
+          summary:
+            "白天朝聖北海道最大文具店「大丸藤井 Central」，搭配札幌市區美食與伴手禮最後採買。",
+          svgIcon: `
+          <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0 anim-wobble" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/>
+            <rect x="20" y="16" width="24" height="32" rx="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/>
+            <line x1="25" y1="24" x2="39" y2="24" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="25" y1="31" x2="39" y2="31" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="25" y1="38" x2="33" y2="38" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`,
+          events: [
+            {
+              id: "d8-e1",
+              time: "10:00 – 12:30",
+              place: "大丸藤井 Central（北海道最大文具店）",
+              address: "北海道札幌市中央區南1條西3丁目2",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Daimaru+Fujii+Central+Sapporo",
+              transport: "步行 / 地鐵大通站",
+              transportColor: "bg-yamabuki",
+              mustGo: true,
+              tip: "共 7 層樓的文具與美術用品天堂，慢慢挑選鋼筆墨水、和紙貼紙、手帳與北海道限定文具。",
+            },
+            {
+              id: "d8-e2",
+              time: "13:00 – 15:00",
+              place: "二條市場／大通周邊海鮮丼或湯咖哩午餐",
+              address: "北海道札幌市中央區南3條東1～2丁目（二條市場）",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Nijo+Market+Sapporo",
+              transport: "步行",
+              transportColor: "bg-yamabuki",
+              mustGo: false,
+              tip: "從大丸藤井 Central 步行約 8 分鐘可達二條市場，亦可於大通百貨美食街用餐。",
+            },
+            {
+              id: "d8-e3",
+              time: "15:30 – 21:00",
+              place: "JR 札幌站商圈（Stellar Place / 大丸百貨）・狸小路補貨與整理行李",
+              address: "北海道札幌市中央區北5條西2～4丁目",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Sapporo+Stellar+Place",
+              transport: "地下鐵 / 步行",
+              transportColor: "bg-yamabuki",
+              mustGo: false,
+              tip: "採購伴手禮、藥妝與零食，晚上回薄野酒店整理行李準備明日返港。",
+            },
+          ],
+        },
+        {
+          day: 9,
+          dateLabel: "2/8 (一)",
+          title: "新千歲機場掃貨＋15:20 返港",
+          passBadge: "✈️ 15:20 起飛返港",
+          passColor: "bg-coral",
+          summary:
+            "上午退房前往新千歲機場逛國內線商店區與拉麵道場，下午搭乘 15:20 直航班機返回香港。",
+          svgIcon: `
+          <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0 anim-float" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/>
+            <rect x="18" y="22" width="28" height="24" rx="6" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+            <path d="M26 22 V17 A6 6 0 0 1 38 17 V22" fill="none" stroke="#3E3A39" stroke-width="3"/>
+            <circle cx="32" cy="34" r="4" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5"/>
+          </svg>`,
+          events: [
+            {
+              id: "d9-e1",
+              time: "10:00 – 11:15",
+              place: "酒店退房 ➔ 前往新千歲機場 CTS",
+              address: "北海道千歲市美々 新千歲機場",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport",
+              transport: "地鐵 ＋ JR 快速 Airport",
+              transportColor: "bg-mizu",
+              mustGo: false,
+              tip: "辦理退房後從薄野站搭地鐵至札幌站，轉乘 JR 快速 Airport 前往新千歲機場（建議 12:30 前完成行李託運）。",
+            },
+            {
+              id: "d9-e2",
+              time: "11:30 – 14:15",
+              place: "新千歲機場商店區（拉麵道場・限定手信最後衝刺）",
+              address: "新千歲機場國內線航廈 2F・3F",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Hokkaido+Ramen+Dojo+New+Chitose+Airport",
+              transport: "機場內步行",
+              transportColor: "bg-yamabuki",
+              mustGo: true,
+              tip: "於北海道拉麵道場享用午餐，並採購六花亭、ROYCE 生朱古力、薯條三兄弟與限定甜點。",
+            },
+            {
+              id: "d9-e3",
+              time: "15:20 – 20:40",
+              place: "札幌新千歲 CTS ➔ 香港 HKG",
+              address: "香港赤鱲角國際機場 HKG",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport",
+              transport: "直航飛機",
+              transportColor: "bg-coral",
+              mustGo: false,
+              tip: "搭乘 HB691 直航返港，結束 9 日 8 夜北海道雪國之旅。",
+            },
+          ],
+        },
+      ];
+
+      function loadItinerary() {
+        const fresh = JSON.parse(JSON.stringify(defaultItineraryData));
+        try {
+          const saved = localStorage.getItem(ITINERARY_STORAGE_KEY);
+          if (!saved) return fresh;
+          const parsed = JSON.parse(saved);
+          return fresh.map((defDay) => {
+            const found = parsed.find((d) => d.day === defDay.day);
+            if (!found || !Array.isArray(found.events)) return defDay;
+            return {
+              ...defDay,
+              events: found.events.map((ev, idx) => ({
+                id: ev.id || `d${defDay.day}-e${idx + 1}`,
+                time: ev.time || "",
+                place: ev.place || "",
+                address: ev.address || "",
+                mapUrl: ev.mapUrl || "",
+                transport: ev.transport || "地下鐵 / 步行",
+                transportColor: ev.transportColor || "bg-yamabuki",
+                mustGo: Boolean(ev.mustGo),
+                tip: ev.tip || "",
+                custom: Boolean(ev.custom),
+              })),
+            };
+          });
+        } catch (e) {
+          return fresh;
+        }
+      }
+
+      function saveItinerary(data) {
+        try {
+          localStorage.setItem(ITINERARY_STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      let itineraryState = loadItinerary();
+      let showSpotForm = false;
+      let editingSpotId = null;
+
+      const TRANSPORT_PRESETS = [
+        { label: "地下鐵 / 步行", color: "bg-yamabuki" },
+        { label: "JR 特急 / 快速", color: "bg-mizu" },
+        { label: "路線 / 接駁巴士", color: "bg-wakatake" },
+        { label: "直航飛機", color: "bg-coral" },
+      ];
+
+      function getTransportColor(label) {
+        const hit = TRANSPORT_PRESETS.find((t) => t.label === label);
+        return hit ? hit.color : "bg-yamabuki";
+      }
+
+      function openAddSpotForm() {
+        editingSpotId = null;
+        showSpotForm = true;
+        renderDayContent(false);
+        const timeEl = document.getElementById("spot-TimeInput");
+        if (timeEl) timeEl.focus();
+      }
+
+      function startEditSpot(eventId) {
+        editingSpotId = eventId;
+        showSpotForm = true;
+        renderDayContent(false);
+        const timeEl = document.getElementById("spot-TimeInput");
+        if (timeEl) timeEl.focus();
+      }
+
+      function cancelSpotForm() {
+        showSpotForm = false;
+        editingSpotId = null;
+        renderDayContent(false);
+      }
+
+      function handleSpotFormSubmit(event) {
+        event.preventDefault();
+        const dayObj = itineraryState.find((d) => d.day === activeDay);
+        if (!dayObj) return;
+
+        const time = document.getElementById("spot-TimeInput").value.trim();
+        const place = document.getElementById("spot-PlaceInput").value.trim();
+        const transport = document.getElementById("spot-TransportInput").value;
+        const address = document
+          .getElementById("spot-AddressInput")
+          .value.trim();
+        let mapUrl = document.getElementById("spot-MapUrlInput").value.trim();
+        const tip = document.getElementById("spot-TipInput").value.trim();
+        const mustGo = document.getElementById("spot-MustGoInput").checked;
+
+        if (!time || !place) return;
+        if (!mapUrl) {
+          mapUrl = `https://maps.google.com/?q=${encodeURIComponent(place + (address ? " " + address : ""))}`;
+        }
+
+        if (editingSpotId) {
+          const target = dayObj.events.find((e) => e.id === editingSpotId);
+          if (target) {
+            target.time = time;
+            target.place = place;
+            target.transport = transport;
+            target.transportColor = getTransportColor(transport);
+            target.address = address;
+            target.mapUrl = mapUrl;
+            target.tip = tip;
+            target.mustGo = mustGo;
+          }
+        } else {
+          dayObj.events.push({
+            id: `d${activeDay}-temp-${Date.now()}`,
+            time,
+            place,
+            address,
+            mapUrl,
+            transport,
+            transportColor: getTransportColor(transport),
+            mustGo,
+            tip,
+            custom: true,
+          });
+        }
+
+        saveItinerary(itineraryState);
+        showSpotForm = false;
+        editingSpotId = null;
+        renderDayContent(false);
+      }
+
+      function deleteSpot(eventId) {
+        const dayObj = itineraryState.find((d) => d.day === activeDay);
+        if (!dayObj) return;
+        dayObj.events = dayObj.events.filter((e) => e.id !== eventId);
+        if (editingSpotId === eventId) {
+          editingSpotId = null;
+          showSpotForm = false;
+        }
+        saveItinerary(itineraryState);
+        renderDayContent(false);
+      }
+
+      function hideItineraryNotice() {
+        const banner = document.getElementById("itineraryNoticeBanner");
+        if (banner) banner.classList.add("hidden");
+      }
+
+      // ==========================================
+      // 1.5 必吃餐廳口袋名單（支援一鍵排入某天行程）
+      // ==========================================
+      const RESTAURANT_STORAGE_KEY = "hokkaido_2027_restaurants_v1";
+
+      const FOOD_CATEGORY_META = {
+        湯咖哩: { icon: "🍛", color: "bg-coral" },
+        "燒肉/成吉思汗": { icon: "🥩", color: "bg-coral/80" },
+        "海鮮/壽司": { icon: "🦀", color: "bg-mizu" },
+        拉麵: { icon: "🍜", color: "bg-yamabuki" },
+        "甜點/咖啡": { icon: "🍰", color: "bg-wakatake" },
+        日式料理: { icon: "🍱", color: "bg-mizu/70" },
+      };
+
+      const defaultRestaurants = [
+        {
+          id: "rest-1",
+          name: "湯咖哩 GARAKU 札幌本店",
+          area: "札幌",
+          category: "湯咖哩",
+          dish: "嫩雞腿蔬菜湯咖哩（とろとろ炙り焙煎角煮 / チキン）＋ 炙燒芝士黃薑飯",
+          hours: "11:30–15:30, 17:00–21:00｜約 ¥1,600",
+          address: "北海道札幌市中央區南2條西2丁目6-1 おくむらビル B1",
+          mapUrl: "https://maps.google.com/?q=Soup+Curry+GARAKU+Sapporo",
+          note: "狸小路附近超人氣排隊名店，建議開門前 20 分鐘先抽整理券。",
+        },
+        {
+          id: "rest-2",
+          name: "Suage+ 湯咖哩（スープカレー Suage+）",
+          area: "札幌",
+          category: "湯咖哩",
+          dish: "知床雞肉串與野菜湯咖哩（パリパリ知床鶏と野菜カレー）",
+          hours: "11:30–21:30｜約 ¥1,600",
+          address: "北海道札幌市中央區南4條西5丁目 都志松ビル 2F",
+          mapUrl: "https://maps.google.com/?q=Soup+Curry+Suage+Plus+Sapporo",
+          note: "薄野商圈附近，雞皮煎得香脆、炭火串燒蔬菜非常甜。",
+        },
+        {
+          id: "rest-3",
+          name: "成吉思汗 達摩 本店（だるま 本店）",
+          area: "札幌",
+          category: "燒肉/成吉思汗",
+          dish: "炭火成吉思汗小羊肉（成吉思汗）＋ 蒜泥特製醬汁",
+          hours: "17:00–23:00｜約 ¥3,500",
+          address: "北海道札幌市中央區南5條西4丁目 クリスタルビル 1F",
+          mapUrl: "https://maps.google.com/?q=Jingisukan+Daruma+Honten+Sapporo",
+          note: "札幌老字號炭火烤羊肉，幾乎無羊羶味，店內油煙較重建議把外套放進置物櫃。",
+        },
+        {
+          id: "rest-4",
+          name: "根室花丸 迴轉壽司（JR塔 Stellar Place 店）",
+          area: "札幌",
+          category: "海鮮/壽司",
+          dish: "炙燒三文魚腩、雙層帆立貝、牡丹蝦、花咲蟹味噌湯",
+          hours: "11:00–22:00｜約 ¥3,000",
+          address: "北海道札幌市中央區北5條西2丁目 札幌ステラプレイス 6F",
+          mapUrl:
+            "https://maps.google.com/?q=Nemuro+Hanamaru+JR+Tower+Stellar+Place",
+          note: "JR 札幌站直通，先抽號碼牌再去逛街，留意手機叫號通知。",
+        },
+        {
+          id: "rest-5",
+          name: "二條市場 大磯（海鮮丼）",
+          area: "札幌",
+          category: "海鮮/壽司",
+          dish: "海膽三文魚籽帆立貝三色丼、炭烤花魚定食",
+          hours: "07:30–15:00｜約 ¥3,200",
+          address: "北海道札幌市中央區南3條東2丁目 二條市場內",
+          mapUrl: "https://maps.google.com/?q=Nijo+Market+Ohiso+Sapporo",
+          note: "適合早午餐時段前往，海鮮新鮮份量足。",
+        },
+        {
+          id: "rest-6",
+          name: "六花亭 神宮茶屋店",
+          area: "札幌",
+          category: "甜點/咖啡",
+          dish: "現烤限定「判官餅（判官さま）」＋ 免費熱蕎麥茶",
+          hours: "09:00–16:00｜約 ¥150",
+          address: "北海道札幌市中央區宮ヶ丘474（北海道神宮境內）",
+          mapUrl: "https://maps.google.com/?q=Rokkatei+Jingu+Chaya+Sapporo",
+          note: "只有北海道神宮分店才吃得到的現烤紅豆麻糬餅，外脆內軟。",
+        },
+        {
+          id: "rest-7",
+          name: "政壽司 本店（おたる政寿司 本店）",
+          area: "小樽",
+          category: "海鮮/壽司",
+          dish: "小樽握壽司拼盤、海膽軍艦、甜蝦握壽司",
+          hours: "11:00–15:00, 17:00–21:00（週三休）｜約 ¥4,500",
+          address: "北海道小樽市花園1丁目1-1（小樽壽司屋通）",
+          mapUrl: "https://maps.google.com/?q=Otaru+Masazushi+Honten",
+          note: "小樽壽司屋通代表名店，雪燈之路期間晚餐建議提前預約。",
+        },
+        {
+          id: "rest-8",
+          name: "LeTAO 本店 ＆ 北菓樓 小樽本館",
+          area: "小樽",
+          category: "甜點/咖啡",
+          dish: "LeTAO 雙層芝士蛋糕下午茶套餐、北菓樓「夢不思議」泡芙",
+          hours: "09:00–18:00｜約 ¥1,200",
+          address: "北海道小樽市堺町7-16",
+          mapUrl: "https://maps.google.com/?q=LeTAO+Main+Store+Otaru",
+          note: "兩間店就在堺町通對面，泡芙下午容易售罄建議早點買。",
+        },
+        {
+          id: "rest-9",
+          name: "旭川拉麵 梅光軒 本店 / 拉麵村店",
+          area: "旭川",
+          category: "拉麵",
+          dish: "旭川醬油叉燒拉麵（粗筍乾＋豚骨魚介雙湯頭）",
+          hours: "11:00–20:00｜約 ¥1,100",
+          address: "北海道旭川市2條通8丁目 ピアザビル B1（或旭川拉麵村內）",
+          mapUrl: "https://maps.google.com/?q=Baikohken+Honten+Asahikawa",
+          note: "米芝蓮推薦旭川醬油拉麵代表，表層有一層豬油鎖住熱度不易冷卻。",
+        },
+        {
+          id: "rest-10",
+          name: "一幻拉麵（えびそば一幻 新千歲機場店）",
+          area: "千歲/機場",
+          category: "拉麵",
+          dish: "鮮蝦味噌拉麵（そのまま・原味濃郁蝦湯）＋ 蝦味飯糰",
+          hours: "09:00–21:00｜約 ¥1,100",
+          address: "北海道千歲市美々 新千歲機場國內線航廈 3F 北海道拉麵道場",
+          mapUrl:
+            "https://maps.google.com/?q=Ebisoba+Ichigen+New+Chitose+Airport",
+          note: "抵達首日或返港前在機場必吃，濃郁甜蝦湯頭香氣十足。",
+        },
+      ];
+
+      function loadRestaurants() {
+        const fresh = JSON.parse(JSON.stringify(defaultRestaurants));
+        try {
+          const saved = localStorage.getItem(RESTAURANT_STORAGE_KEY);
+          if (!saved) return fresh;
+          const savedList = JSON.parse(saved);
+          const mergedDefaults = fresh.map((defItem) => {
+            const found = savedList.find((s) => s.id === defItem.id);
+            return found ? { ...defItem, ...found } : defItem;
+          });
+          const customItems = savedList.filter((s) => s.custom);
+          return [...mergedDefaults, ...customItems];
+        } catch (e) {
+          return fresh;
+        }
+      }
+
+      function saveRestaurants(list) {
+        try {
+          localStorage.setItem(RESTAURANT_STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      let restaurantsState = loadRestaurants();
+      let activeFoodArea = "全部";
+      let editingRestaurantId = null;
+
+      function renderFoodAreaFilters() {
+        const container = document.getElementById("foodAreaFilters");
+        if (!container) return;
+
+        const areas = [
+          "全部",
+          "札幌",
+          "小樽",
+          "旭川",
+          "千歲/機場",
+          "定山溪",
+          "其他",
+        ];
+        container.innerHTML = areas
+          .map((area) => {
+            const count =
+              area === "全部"
+                ? restaurantsState.length
+                : restaurantsState.filter((r) => r.area === area).length;
+            if (
+              area !== "全部" &&
+              area !== "札幌" &&
+              area !== "小樽" &&
+              count === 0
+            )
+              return "";
+
+            const isActive = activeFoodArea === area;
+            const activeClass = isActive
+              ? "bg-coral font-bold -translate-y-0.5"
+              : "bg-washi hover:bg-yamabuki/50";
+            return `
+          <button
+            type="button"
+            onclick="selectFoodArea('${area}')"
+            class="ehon-btn ${activeClass} px-3 py-1 text-xs shrink-0 whitespace-nowrap"
+          >
+            ${area} (${count})
+          </button>
+        `;
+          })
+          .join("");
+      }
+
+      function selectFoodArea(area) {
+        activeFoodArea = area;
+        renderFoodAreaFilters();
+        renderRestaurants();
+      }
+
+      function toggleAddRestaurantForm(forceOpen = null) {
+        const form = document.getElementById("restaurantForm");
+        if (!form) return;
+        const shouldOpen =
+          forceOpen !== null ? forceOpen : form.classList.contains("hidden");
+        if (shouldOpen) {
+          form.classList.remove("hidden");
+        } else {
+          closeRestaurantForm();
+        }
+      }
+
+      function closeRestaurantForm() {
+        const form = document.getElementById("restaurantForm");
+        if (form) form.classList.add("hidden");
+        editingRestaurantId = null;
+        document.getElementById("restFormTitle").textContent =
+          "➕ 新增必吃餐廳";
+        document.getElementById("restSubmitBtn").textContent =
+          "＋ 加入口袋名單";
+        document.getElementById("rest-NameInput").value = "";
+        document.getElementById("rest-AreaInput").value = "札幌";
+        document.getElementById("rest-CategoryInput").value = "湯咖哩";
+        document.getElementById("rest-DishInput").value = "";
+        document.getElementById("rest-HoursInput").value = "";
+        document.getElementById("rest-AddressInput").value = "";
+        document.getElementById("rest-MapUrlInput").value = "";
+        document.getElementById("rest-NoteInput").value = "";
+      }
+
+      function startEditRestaurant(id) {
+        const item = restaurantsState.find((r) => r.id === id);
+        if (!item) return;
+
+        editingRestaurantId = id;
+        document.getElementById("restFormTitle").textContent =
+          "✏️ 編輯餐廳資料";
+        document.getElementById("restSubmitBtn").textContent = "💾 儲存修改";
+        document.getElementById("rest-NameInput").value = item.name;
+        document.getElementById("rest-AreaInput").value = item.area || "札幌";
+        document.getElementById("rest-CategoryInput").value =
+          item.category || "湯咖哩";
+        document.getElementById("rest-DishInput").value = item.dish || "";
+        document.getElementById("rest-HoursInput").value = item.hours || "";
+        document.getElementById("rest-AddressInput").value = item.address || "";
+        document.getElementById("rest-MapUrlInput").value = item.mapUrl || "";
+        document.getElementById("rest-NoteInput").value = item.note || "";
+
+        toggleAddRestaurantForm(true);
+        document.getElementById("rest-NameInput").focus();
+      }
+
+      function handleRestaurantSubmit(event) {
+        event.preventDefault();
+        const name = document.getElementById("rest-NameInput").value.trim();
+        const area = document.getElementById("rest-AreaInput").value;
+        const category = document.getElementById("rest-CategoryInput").value;
+        const dish = document.getElementById("rest-DishInput").value.trim();
+        const hours = document.getElementById("rest-HoursInput").value.trim();
+        const address = document
+          .getElementById("rest-AddressInput")
+          .value.trim();
+        let mapUrl = document.getElementById("rest-MapUrlInput").value.trim();
+        const note = document.getElementById("rest-NoteInput").value.trim();
+
+        if (!name || !dish || !address) return;
+
+        if (!mapUrl) {
+          mapUrl = `https://maps.google.com/?q=${encodeURIComponent(name + " " + address)}`;
+        }
+
+        if (editingRestaurantId) {
+          const target = restaurantsState.find(
+            (r) => r.id === editingRestaurantId,
+          );
+          if (target) {
+            target.name = name;
+            target.area = area;
+            target.category = category;
+            target.dish = dish;
+            target.hours = hours;
+            target.address = address;
+            target.mapUrl = mapUrl;
+            target.note = note;
+          }
+        } else {
+          restaurantsState.unshift({
+            id: "rest-custom-" + Date.now(),
+            name,
+            area,
+            category,
+            dish,
+            hours,
+            address,
+            mapUrl,
+            note,
+            custom: true,
+          });
+        }
+
+        saveRestaurants(restaurantsState);
+        closeRestaurantForm();
+        renderFoodAreaFilters();
+        renderRestaurants();
+      }
+
+      function deleteRestaurant(id) {
+        restaurantsState = restaurantsState.filter((r) => r.id !== id);
+        if (editingRestaurantId === id) closeRestaurantForm();
+        saveRestaurants(restaurantsState);
+        renderFoodAreaFilters();
+        renderRestaurants();
+      }
+
+      function scheduleRestaurantToDay(restId, goToItinerary = false) {
+        const rest = restaurantsState.find((r) => r.id === restId);
+        if (!rest) return;
+
+        const daySelect = document.getElementById(`sched-day-${restId}`);
+        const timeInput = document.getElementById(`sched-time-${restId}`);
+        const targetDay = parseInt(daySelect ? daySelect.value : "1", 10);
+        const timeSlot =
+          timeInput && timeInput.value.trim()
+            ? timeInput.value.trim()
+            : "12:30 – 14:00";
+
+        const dayObj = itineraryState.find((d) => d.day === targetDay);
+        if (!dayObj) return;
+
+        const tipParts = [];
+        if (rest.dish) tipParts.push(`推薦：${rest.dish}`);
+        if (rest.note) tipParts.push(rest.note);
+
+        dayObj.events.push({
+          id: `d${targetDay}-food-${Date.now()}`,
+          time: timeSlot,
+          place: `🍽️ ${rest.name}`,
+          address: rest.address || "",
+          mapUrl:
+            rest.mapUrl ||
+            `https://maps.google.com/?q=${encodeURIComponent(rest.name)}`,
+          transport: "地下鐵 / 步行",
+          transportColor: "bg-yamabuki",
+          mustGo: true,
+          tip: tipParts.join("｜"),
+          custom: true,
+        });
+
+        saveItinerary(itineraryState);
+
+        const statusEl = document.getElementById(`sched-status-${restId}`);
+        if (statusEl) {
+          statusEl.textContent = `✅ 已加入 Day ${targetDay} (${timeSlot})`;
+          statusEl.classList.remove("hidden");
+        }
+
+        if (goToItinerary) {
+          activeDay = targetDay;
+          showSpotForm = false;
+          editingSpotId = null;
+          renderDayTabs();
+          renderDayContent(true);
+          const banner = document.getElementById("itineraryNoticeBanner");
+          const bannerText = document.getElementById("itineraryNoticeText");
+          if (banner && bannerText) {
+            bannerText.textContent = `✨ 已將「${rest.name}」排入 Day ${targetDay}（${timeSlot}），可隨時點「編輯」調整時間！`;
+            banner.classList.remove("hidden");
+          }
+          switchTab("itinerary");
+        }
+      }
+
+      function renderRestaurants() {
+        const container = document.getElementById("restaurantListContainer");
+        if (!container) return;
+
+        const filtered =
+          activeFoodArea === "全部"
+            ? restaurantsState
+            : restaurantsState.filter((r) => r.area === activeFoodArea);
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+          <div class="ehon-card p-6 bg-washi text-center text-xs sm:text-sm text-ink/75">
+            此地區暫未有餐廳紀錄，按上方「＋ 新增餐廳」加入你的口袋名單吧 🍽️
+          </div>
+        `;
+          return;
+        }
+
+        const dayOptionsHtml = itineraryState
+          .map(
+            (d) =>
+              `<option value="${d.day}">Day ${d.day} (${d.dateLabel})</option>`,
+          )
+          .join("");
+
+        container.innerHTML = filtered
+          .map((rest) => {
+            const catMeta = FOOD_CATEGORY_META[rest.category] || {
+              icon: "🍽️",
+              color: "bg-yamabuki",
+            };
+            return `
+          <article class="ehon-card p-4 sm:p-5 bg-washi">
+            <!-- 頂部標籤列：地區、料理類型 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="ehon-pill bg-yamabuki px-2.5 py-0.5 text-xs font-bold">
+                  📍 ${escapeHtml(rest.area)}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full border-2 border-ink text-xs font-bold ${catMeta.color}">
+                  ${catMeta.icon} ${escapeHtml(rest.category)}
+                </span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button
+                  type="button"
+                  onclick="startEditRestaurant('${rest.id}')"
+                  class="px-2.5 py-0.5 rounded-full border-2 border-ink bg-yamabuki/70 hover:bg-yamabuki text-[11px] font-bold"
+                >
+                  編輯
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteRestaurant('${rest.id}')"
+                  class="px-2.5 py-0.5 rounded-full border-2 border-ink bg-coral/70 hover:bg-coral text-[11px] font-bold"
+                >
+                  刪除
+                </button>
+              </div>
+            </div>
+
+            <!-- 店名 -->
+            <h3 class="text-lg sm:text-xl font-bold leading-snug">
+              ${escapeHtml(rest.name)}
+            </h3>
+
+            <!-- 推薦料理高亮框 -->
+            <div class="mt-2.5 bg-coral/20 border-2 border-ink/30 rounded-2xl px-3 py-2 text-xs sm:text-sm">
+              <span class="font-bold">⭐ 推薦料理：</span>
+              <span>${escapeHtml(rest.dish)}</span>
+            </div>
+
+            <!-- 營業時間 / 預算 -->
+            ${
+              rest.hours
+                ? `
+              <div class="mt-2 text-xs text-ink/85 flex items-center gap-1.5">
+                <span>🕒</span>
+                <span>${escapeHtml(rest.hours)}</span>
+              </div>
+            `
+                : ""
+            }
+
+            <!-- 地址與 Google Maps 連結 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-2 bg-mizu/20 border-2 border-ink/25 rounded-2xl px-3 py-1.5 text-xs">
+              <span class="text-ink/90 leading-snug flex-1 min-w-0">
+                🏠 ${escapeHtml(rest.address)}
+              </span>
+              <a
+                href="${escapeHtml(rest.mapUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border-2 border-ink bg-mizu hover:bg-yamabuki text-[11px] font-bold shrink-0 transition-colors"
+              >
+                <span>📍</span>
+                <span>地圖連結</span>
+              </a>
+            </div>
+
+            <!-- 貼士備註 -->
+            ${
+              rest.note
+                ? `
+              <p class="mt-2 text-xs text-ink/85 leading-relaxed">
+                💡 ${escapeHtml(rest.note)}
+              </p>
+            `
+                : ""
+            }
+
+            <!-- 一鍵排入某天行程列 -->
+            <div class="mt-3 pt-3 border-t-2 border-dashed border-ink/25 bg-wakatake/20 rounded-2xl p-2.5 space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold">📅 排入行程：</span>
+                <select
+                  id="sched-day-${rest.id}"
+                  aria-label="選擇排入哪一天行程"
+                  class="bg-washi border-2 border-ink rounded-full px-2.5 py-1 text-xs font-bold focus:outline-none"
+                >
+                  ${dayOptionsHtml}
+                </select>
+                <input
+                  type="text"
+                  id="sched-time-${rest.id}"
+                  value="12:30 – 14:00"
+                  placeholder="時段（如 18:30 – 20:00）"
+                  aria-label="排入時段"
+                  class="w-32 sm:w-36 bg-washi border-2 border-ink rounded-full px-3 py-1 text-xs font-bold focus:outline-none"
+                />
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="sched-status-${rest.id}" class="hidden text-xs font-bold text-ink bg-wakatake px-2.5 py-0.5 rounded-full border-2 border-ink"></span>
+                <div class="flex items-center gap-2 ml-auto">
+                  <button
+                    type="button"
+                    onclick="scheduleRestaurantToDay('${rest.id}', false)"
+                    class="ehon-btn bg-wakatake hover:bg-yamabuki px-3 py-1 text-xs font-bold"
+                  >
+                    ＋ 排入該日
+                  </button>
+                  <button
+                    type="button"
+                    onclick="scheduleRestaurantToDay('${rest.id}', true)"
+                    class="ehon-btn bg-yamabuki hover:bg-coral px-3 py-1 text-xs font-bold"
+                  >
+                    排入並前往查看 ➔
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+          })
+          .join("");
+      }
+
+      // ==========================================
+      // 2. 三大互動打勾清單初始資料
+      // ==========================================
+      const defaultChecklists = [
+        {
+          id: "pre-trip",
+          title: "出發前預訂與準備清單",
+          subtitle: "按時間先後排序",
+          badgeColor: "bg-coral",
+          icon: "📅",
+          items: [
+            {
+              id: "pre-1",
+              text: "[立即/12月] 預訂 1/31–2/8 香港往返札幌直航機票",
+              done: true,
+            },
+            {
+              id: "pre-2",
+              text: "[立即/12月] 預訂新札幌站或琴似站 8 晚酒店",
+              done: true,
+            },
+            {
+              id: "pre-3",
+              text: "[12月底–1月初] 預約 Day 3 札幌手稻滑雪場教練課與全套雪具",
+              done: false,
+            },
+            {
+              id: "pre-4",
+              text: "[12月底–1月初] 預約 Day 4 千歲 Snowmobile 體驗與支笏湖接駁",
+              done: false,
+            },
+
+            { id: "pre-5", text: "[12月底–1月初] 查看新退稅流程", done: false },
+            {
+              id: "pre-6",
+              text: "[出發前 1–2 週] 購買「札幌-富良野區域鐵路周遊券（4日券）」兌換券",
+              done: false,
+            },
+            {
+              id: "pre-7",
+              text: "[出發前 3–5 日] 購買日本漫遊數據卡 / eSIM 及旅遊保險（含滑雪與雪地活動）",
+              done: false,
+            },
+          ],
+        },
+        {
+          id: "todo-trip",
+          title: "旅遊待辦清單",
+          subtitle: "當地打卡、美食與交通任務",
+          badgeColor: "bg-mizu",
+          icon: "✨",
+          items: [
+            {
+              id: "todo-1",
+              text: "新千歲機場 B1 換領 4 日 JR Pass 並劃定 Day 2 旭川來回指定席",
+              done: false,
+            },
+            {
+              id: "todo-2",
+              text: "旭山動物園觀賞 11:00 冬季限定企鵝散步",
+              done: false,
+            },
+            {
+              id: "todo-3",
+              text: "北海道神宮參拜並品嚐現烤限定「六花亭判官餅」",
+              done: false,
+            },
+            {
+              id: "todo-4",
+              text: "打卡大通公園第 77 屆札幌雪祭巨型主雪雕與夜間燈光秀",
+              done: false,
+            },
+            {
+              id: "todo-5",
+              text: "小樽雪燈之路運河浮球燭光前留影",
+              done: false,
+            },
+          ],
+        },
+        {
+          id: "packing",
+          title: "北海道零下行李清單",
+          subtitle: "防寒裝備與隨身物品",
+          badgeColor: "bg-wakatake",
+          icon: "🧳",
+          items: [
+            {
+              id: "pack-1",
+              text: "【證件金融】香港特區護照（有效期 6 個月以上）、Visit Japan Web 入境 QR Code",
+              done: false,
+            },
+            {
+              id: "pack-2",
+              text: "【證件金融】日圓現金、海外回贈信用卡、JR Pass 兌換券與預約確認信",
+              done: false,
+            },
+            {
+              id: "pack-3",
+              text: "【證件金融】香港現金、八達通、電話卡",
+              done: false,
+            },
+            {
+              id: "pack-4",
+              text: "【洋蔥穿法】發熱內衣（Heattech 極暖）、抓毛或羊毛中層衣、防風防水羽絨外套",
+              done: false,
+            },
+            {
+              id: "pack-5",
+              text: "【洋蔥穿法】防風雪褲／加絨長褲、高筒羊毛厚襪",
+              done: false,
+            },
+            {
+              id: "pack-6",
+              text: "【雪地防滑】防水防滑雪靴、可套式防滑冰爪鞋套",
+              done: false,
+            },
+            {
+              id: "pack-7",
+              text: "【防寒配件】遮耳冷帽／耳罩、防水滑雪手套、頸巾、太陽眼鏡",
+              done: false,
+            },
+            {
+              id: "pack-8",
+              text: "【電子小物】暖包貼與手握暖包、高保濕潤唇膏與護手霜",
+              done: false,
+            },
+            {
+              id: "pack-9",
+              text: "【電子小物】20000mAh 行動電源、充電線",
+              done: false,
+            },
+            {
+              id: "pack-10",
+              text: "【化妝護膚】旅行裝護膚用品、化妝用品、保濕身體用品、頭髮護理、防曬",
+              done: false,
+            },
+            {
+              id: "pack-11",
+              text: "【電子小物】摺疊大型購物袋",
+              done: false,
+            },
+            {
+              id: "pack-12",
+              text: "【生活用品】一次性床單枕袋",
+              done: false,
+            },
+          ],
+        },
+      ];
+
+      // ==========================================
+      // 3. 日本即時時間 & 出發倒數計時器邏輯
+      // ==========================================
+      const TARGET_DATE = new Date("2027-01-31T09:15:00+08:00").getTime();
+
+      function updateJapanClock() {
+        const el = document.getElementById("japanTimeDisplay");
+        if (!el) return;
+        try {
+          const jstTime = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Tokyo",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+          }).format(new Date());
+          el.textContent = jstTime;
+        } catch (e) {
+          const now = new Date();
+          const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+          const jst = new Date(utc + 9 * 3600000);
+          el.textContent = `${String(jst.getHours()).padStart(2, "0")}:${String(jst.getMinutes()).padStart(2, "0")}`;
+        }
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = TARGET_DATE - now;
+        const labelEl = document.getElementById("countdownLabel");
+        const gridEl = document.getElementById("countdownGrid");
+
+        if (diff <= 0) {
+          const endDate = new Date("2027-02-08T20:45:00+08:00").getTime();
+          if (now <= endDate) {
+            labelEl.textContent = "⛄ 北海道雪國之旅進行中！";
+          } else {
+            labelEl.textContent = "✨ 2027 北海道冬日之旅圓滿結束";
+          }
+          gridEl.style.display = "none";
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / 1000 / 60) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("cd-days").textContent = String(days).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("cd-hours").textContent = String(
+          hours,
+        ).padStart(2, "0");
+        document.getElementById("cd-mins").textContent = String(mins).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("cd-secs").textContent = String(secs).padStart(
+          2,
+          "0",
+        );
+      }
+
+      // ==========================================
+      // 4. 每日行程切換與時間軸渲染（含地址/地圖/新增臨時景點/編輯時間）
+      // ==========================================
+      let activeDay = 1;
+
+      function renderDayTabs() {
+        const tabsContainer = document.getElementById("dayTabs");
+        tabsContainer.innerHTML = itineraryState
+          .map((item) => {
+            const isActive = item.day === activeDay;
+            const activeClasses = isActive
+              ? "bg-coral font-bold -translate-y-0.5"
+              : "bg-washi hover:bg-yamabuki/60";
+            return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="selectDay(${item.day})"
+            class="ehon-btn ${activeClasses} px-3.5 py-2 shrink-0 text-left flex flex-col items-center min-w-[78px]"
+          >
+            <span class="text-[11px] leading-none">Day ${item.day}</span>
+            <span class="text-xs sm:text-sm mt-1 whitespace-nowrap">${item.dateLabel}</span>
+          </button>
+        `;
+          })
+          .join("");
+      }
+
+      function buildSpotEditorHtml(editingSpot) {
+        if (!showSpotForm) return "";
+        const isEdit = Boolean(editingSpot);
+        const currentTransport = editingSpot
+          ? editingSpot.transport
+          : "地下鐵 / 步行";
+
+        return `
+        <form onsubmit="handleSpotFormSubmit(event)" class="ehon-card-sm bg-yamabuki/30 p-3.5 mb-4 space-y-2.5 anim-pop">
+          <div class="flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-bold">
+              ${isEdit ? "✏️ 編輯行程時間與景點" : "➕ 新增臨時景點"}
+            </span>
+            <button type="button" onclick="cancelSpotForm()" class="text-xs underline font-bold">取消</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input
+              type="text"
+              id="spot-TimeInput"
+              required
+              maxlength="40"
+              placeholder="時間（例如：14:00 – 15:30 或 19:00）"
+              value="${editingSpot ? escapeHtml(editingSpot.time) : ""}"
+              class="bg-washi border-[2.5px] border-ink rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold focus:outline-none focus:bg-wakatake/25"
+            />
+            <select
+              id="spot-TransportInput"
+              aria-label="選擇交通方式"
+              class="bg-washi border-[2.5px] border-ink rounded-full px-3 py-1.5 text-xs sm:text-sm font-bold focus:outline-none"
+            >
+              ${TRANSPORT_PRESETS.map(
+                (t) => `
+                <option value="${t.label}" ${currentTransport === t.label ? "selected" : ""}>
+                  ${t.label}
+                </option>
+              `,
+              ).join("")}
+            </select>
+          </div>
+
+          <input
+            type="text"
+            id="spot-PlaceInput"
+            required
+            maxlength="80"
+            placeholder="景點或餐廳名稱（例如：大通公園雪雕 / 臨時逛文具店）"
+            value="${editingSpot ? escapeHtml(editingSpot.place) : ""}"
+            class="w-full bg-washi border-[2.5px] border-ink rounded-full px-3.5 py-1.5 text-xs sm:text-sm focus:outline-none focus:bg-wakatake/25"
+          />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input
+              type="text"
+              id="spot-AddressInput"
+              maxlength="100"
+              placeholder="地址（選填）"
+              value="${editingSpot ? escapeHtml(editingSpot.address || "") : ""}"
+              class="bg-washi border-[2.5px] border-ink rounded-full px-3.5 py-1.5 text-xs sm:text-sm focus:outline-none focus:bg-wakatake/25"
+            />
+            <input
+              type="url"
+              id="spot-MapUrlInput"
+              placeholder="Google Maps 連結（留空會自動生成）"
+              value="${editingSpot ? escapeHtml(editingSpot.mapUrl || "") : ""}"
+              class="bg-washi border-[2.5px] border-ink rounded-full px-3.5 py-1.5 text-xs sm:text-sm focus:outline-none focus:bg-wakatake/25"
+            />
+          </div>
+
+          <input
+            type="text"
+            id="spot-TipInput"
+            maxlength="120"
+            placeholder="備註 / 貼士（選填）"
+            value="${editingSpot ? escapeHtml(editingSpot.tip || "") : ""}"
+            class="w-full bg-washi border-[2.5px] border-ink rounded-full px-3.5 py-1.5 text-xs sm:text-sm focus:outline-none focus:bg-wakatake/25"
+          />
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer select-none">
+              <input
+                type="checkbox"
+                id="spot-MustGoInput"
+                ${editingSpot && editingSpot.mustGo ? "checked" : ""}
+                class="w-4 h-4 accent-[#3E3A39] rounded border-2 border-ink"
+              />
+              <span>標記為 ★ 必去</span>
+            </label>
+
+            <button
+              type="submit"
+              class="ehon-btn ${isEdit ? "bg-yamabuki" : "bg-coral"} px-5 py-1.5 text-xs sm:text-sm font-bold"
+            >
+              ${isEdit ? "💾 儲存變更" : "＋ 加入當日行程"}
+            </button>
+          </div>
+        </form>
+      `;
+      }
+
+      function renderDayContent(animate = true) {
+        const dayObj = itineraryState.find((d) => d.day === activeDay);
+        if (!dayObj) return;
+
+        const contentContainer = document.getElementById("dayContent");
+        const animClass = animate ? "anim-pop" : "";
+        const editingSpot = editingSpotId
+          ? dayObj.events.find((e) => e.id === editingSpotId)
+          : null;
+
+        const eventsHtml = dayObj.events
+          .map((ev, idx) => {
+            const isLast = idx === dayObj.events.length - 1;
+            return `
+          <div class="relative pl-7 pb-5 ${isLast ? "pb-1" : ""}">
+            ${!isLast ? '<div class="absolute left-[9px] top-5 bottom-0 w-[3px] bg-ink"></div>' : ""}
+            <div class="absolute left-0 top-1.5 w-[21px] h-[21px] rounded-full border-[3px] border-ink ${ev.mustGo ? "bg-coral" : "bg-yamabuki"}"></div>
+
+            <div class="ehon-card-sm bg-washi p-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                <span class="text-xs sm:text-sm font-bold bg-yamabuki/55 px-2.5 py-0.5 rounded-full border-2 border-ink">
+                  🕒 ${escapeHtml(ev.time)}
+                </span>
+                <div class="flex flex-wrap items-center gap-1">
+                  <span class="px-2.5 py-0.5 rounded-full border-2 border-ink text-[11px] font-bold ${ev.transportColor}">
+                    ${escapeHtml(ev.transport)}
+                  </span>
+                  ${
+                    ev.mustGo
+                      ? `
+                    <span class="px-2 py-0.5 rounded-full border-2 border-ink text-[11px] font-bold bg-coral">
+                      ★ 必去
+                    </span>
+                  `
+                      : ""
+                  }
+                  <button
+                    type="button"
+                    onclick="startEditSpot('${ev.id}')"
+                    class="px-2 py-0.5 rounded-full border-2 border-ink bg-washi hover:bg-yamabuki text-[11px] font-bold"
+                  >
+                    編輯
+                  </button>
+                  <button
+                    type="button"
+                    onclick="deleteSpot('${ev.id}')"
+                    class="px-2 py-0.5 rounded-full border-2 border-ink bg-coral/65 hover:bg-coral text-[11px] font-bold"
+                  >
+                    刪除
+                  </button>
+                </div>
+              </div>
+
+              <h4 class="text-base sm:text-lg font-bold mb-1 leading-snug">${escapeHtml(ev.place)}</h4>
+
+              <!-- 地址與地圖連結列 -->
+              ${
+                ev.address || ev.mapUrl
+                  ? `
+                <div class="flex flex-wrap items-center justify-between gap-2 my-1.5 bg-mizu/20 border-2 border-ink/25 rounded-2xl px-2.5 py-1.5 text-xs">
+                  <span class="text-ink/85 leading-snug flex-1 min-w-0">
+                    🏠 ${escapeHtml(ev.address || "北海道景點位置")}
+                  </span>
+                  ${
+                    ev.mapUrl
+                      ? `
+                    <a
+                      href="${escapeHtml(ev.mapUrl)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border-2 border-ink bg-mizu hover:bg-yamabuki text-[11px] font-bold shrink-0 transition-colors"
+                    >
+                      <span>📍</span>
+                      <span>地圖連結</span>
+                    </a>
+                  `
+                      : ""
+                  }
+                </div>
+              `
+                  : ""
+              }
+
+              ${ev.tip ? `<p class="text-xs sm:text-sm text-ink/90 leading-relaxed mt-1">${escapeHtml(ev.tip)}</p>` : ""}
+            </div>
+          </div>
+        `;
+          })
+          .join("");
+
+        contentContainer.innerHTML = `
+        <div class="${animClass}">
+          <div class="ehon-card-sm bg-mizu/30 p-4 mb-4 flex items-start sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              ${dayObj.svgIcon}
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="ehon-pill bg-washi px-2.5 py-0.5 text-xs font-bold">Day ${dayObj.day}・${dayObj.dateLabel}</span>
+                  <span class="ehon-pill ${dayObj.passColor} px-2.5 py-0.5 text-[11px] font-bold">${dayObj.passBadge}</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-bold">${escapeHtml(dayObj.title)}</h3>
+                <p class="text-xs mt-1 leading-relaxed">${escapeHtml(dayObj.summary)}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="openAddSpotForm()"
+              class="ehon-btn bg-yamabuki hover:bg-coral px-3 py-1.5 text-xs font-bold shrink-0"
+            >
+              ＋ 臨時景點
+            </button>
+          </div>
+
+          ${buildSpotEditorHtml(editingSpot)}
+
+          <div class="mt-2">
+            ${eventsHtml}
+          </div>
+        </div>
+      `;
+
+        renderDayExpenseSection(animate);
+      }
+
+      function selectDay(dayNum) {
+        activeDay = dayNum;
+        editingDayExpenseId = null;
+        showSpotForm = false;
+        editingSpotId = null;
+        renderDayTabs();
+        renderDayContent(true);
+      }
+
+      // ==========================================
+      // 4.4 快速計算日元對港元小工具（首頁 & 記帳共用，與匯率同步）
+      // ==========================================
+      let quickJpyValue = 1000;
+      let quickHkdValue = "";
+      let lastEditedFxSide = "JPY";
+
+      function buildFxCalculatorHtml(idPrefix) {
+        const hkdComputed =
+          lastEditedFxSide === "JPY"
+            ? quickJpyValue === "" || isNaN(parseFloat(quickJpyValue))
+              ? ""
+              : ((parseFloat(quickJpyValue) / 100) * jpyTo100HkdRate).toFixed(2)
+            : quickHkdValue;
+
+        const jpyDisplayVal =
+          lastEditedFxSide === "JPY"
+            ? quickJpyValue
+            : quickHkdValue === "" || isNaN(parseFloat(quickHkdValue))
+              ? ""
+              : Math.round((parseFloat(quickHkdValue) / jpyTo100HkdRate) * 100);
+
+        const presets = [500, 1000, 3000, 5000, 10000];
+
+        return `
+        <div class="ehon-card p-4 sm:p-5 bg-yamabuki/25">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl" aria-hidden="true">🧮</span>
+              <div>
+                <h3 class="text-base sm:text-lg font-bold">日圓 ⇄ 港元快速換算</h3>
+                <p class="text-[11px] text-ink/80">目前匯率：100 JPY = ${jpyTo100HkdRate} HKD（輸入任一邊即時換算）</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="clearQuickFx()"
+              class="ehon-btn bg-washi hover:bg-coral/40 px-3 py-1 text-xs font-bold"
+            >
+              清除
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="ehon-card-sm bg-washi p-3">
+              <label for="${idPrefix}-jpy" class="block text-xs font-bold mb-1">🇯🇵 日圓 (JPY ¥)</label>
+              <input
+                type="number"
+                id="${idPrefix}-jpy"
+                min="0"
+                step="any"
+                placeholder="輸入日圓"
+                value="${jpyDisplayVal}"
+                oninput="onQuickFxInput('JPY', this.value)"
+                class="w-full bg-yamabuki/15 border-2 border-ink rounded-2xl px-3 py-1.5 text-lg font-bold focus:outline-none focus:bg-yamabuki/35"
+              />
+            </div>
+
+            <div class="ehon-card-sm bg-washi p-3">
+              <label for="${idPrefix}-hkd" class="block text-xs font-bold mb-1">🇭🇰 港元 (HKD $)</label>
+              <input
+                type="number"
+                id="${idPrefix}-hkd"
+                min="0"
+                step="any"
+                placeholder="輸入港幣"
+                value="${hkdComputed}"
+                oninput="onQuickFxInput('HKD', this.value)"
+                class="w-full bg-mizu/20 border-2 border-ink rounded-2xl px-3 py-1.5 text-lg font-bold focus:outline-none focus:bg-mizu/40"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 mt-3">
+            <span class="text-xs font-bold mr-0.5">快選日圓：</span>
+            ${presets
+              .map(
+                (amt) => `
+              <button
+                type="button"
+                onclick="setQuickJpy(${amt})"
+                class="px-2.5 py-1 rounded-full border-2 border-ink bg-washi hover:bg-yamabuki text-xs font-bold transition-colors"
+              >
+                ¥${amt.toLocaleString()}
+              </button>
+            `,
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+      }
+
+      function renderAllFxCalculators() {
+        const homeHost = document.getElementById("homeFxCalculatorHost");
+        const expHost = document.getElementById("expenseFxCalculatorHost");
+        if (homeHost) homeHost.innerHTML = buildFxCalculatorHtml("fx-home");
+        if (expHost) expHost.innerHTML = buildFxCalculatorHtml("fx-exp");
+      }
+
+      function onQuickFxInput(side, rawVal) {
+        lastEditedFxSide = side;
+        if (side === "JPY") {
+          quickJpyValue = rawVal;
+        } else {
+          quickHkdValue = rawVal;
+        }
+        renderAllFxCalculators();
+      }
+
+      function setQuickJpy(amount) {
+        lastEditedFxSide = "JPY";
+        quickJpyValue = amount;
+        renderAllFxCalculators();
+      }
+
+      function clearQuickFx() {
+        lastEditedFxSide = "JPY";
+        quickJpyValue = "";
+        quickHkdValue = "";
+        renderAllFxCalculators();
+      }
+
+      // ==========================================
+      // 4.5 消費紀錄系統（支援 Day 0 事前準備 + Day 1–9 每日消費）
+      // ==========================================
+      const EXPENSE_STORAGE_KEY = "hokkaido_2027_expenses_v1";
+      const RATE_STORAGE_KEY = "hokkaido_2027_jpy_rate_v1";
+      const GAS_URL_STORAGE_KEY = "hokkaido_2027_gas_url_v1";
+      const LAST_SYNC_STORAGE_KEY = "hokkaido_2027_last_sync_v1";
+
+      const EXPENSE_CATEGORIES = {
+        "機票/交通": { color: "bg-mizu", icon: "✈️" },
+        住宿: { color: "bg-mizu/70", icon: "🏨" },
+        餐飲美食: { color: "bg-coral", icon: "🍜" },
+        "門票/體驗": { color: "bg-wakatake", icon: "🎿" },
+        購物手信: { color: "bg-yamabuki", icon: "🛍️" },
+        其他: { color: "bg-washi", icon: "✨" },
+      };
+
+      const defaultExpenses = [
+        {
+          id: "exp-prep-1",
+          day: 0,
+          title: "香港往返札幌直航機票（HX692 / HB691）",
+          category: "機票/交通",
+          amount: 5702.17,
+          currency: "HKD",
+          payment: "信用卡",
+          note: "連稅及手提行李, $39.92 cashback tracked",
+        },
+        {
+          id: "exp-prep-2",
+          day: 0,
+          title: "酒店 8 晚住宿預訂 2027/01/31 – 02/08 ",
+          category: "住宿",
+          amount: 11282.54,
+          currency: "HKD",
+          payment: "信用卡",
+          note: "2027年1月29日23:59前可免費取消, $282.06 cashback tracked",
+        },
+      ];
+
+      function loadExpenses() {
+        try {
+          const saved = localStorage.getItem(EXPENSE_STORAGE_KEY);
+          if (saved) return JSON.parse(saved);
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(defaultExpenses));
+      }
+
+      function saveExpenses(list) {
+        try {
+          localStorage.setItem(EXPENSE_STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function loadRate() {
+        try {
+          const r = parseFloat(localStorage.getItem(RATE_STORAGE_KEY));
+          if (!isNaN(r) && r > 0) return r;
+        } catch (e) {}
+        return 5.1;
+      }
+
+      let expensesState = loadExpenses();
+      let jpyTo100HkdRate = loadRate();
+      let editingDayExpenseId = null;
+      let editingPrepExpenseId = null;
+
+      function toHkd(amount, currency) {
+        if (currency === "HKD") return amount;
+        return (amount / 100) * jpyTo100HkdRate;
+      }
+
+      function formatMoney(num, decimals = 0) {
+        return Number(num).toLocaleString("en-US", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        });
+      }
+
+      function buildExpenseBlockHtml({
+        containerId,
+        dayNum,
+        title,
+        subtitle,
+        badgeEmoji,
+        badgeBg,
+        formBg,
+        defaultCurrency,
+        editingId,
+        prefix,
+      }) {
+        const items = expensesState.filter((e) => e.day === dayNum);
+
+        let jpySum = 0;
+        let hkdDirectSum = 0;
+        let totalHkd = 0;
+
+        items.forEach((item) => {
+          if (item.currency === "JPY") {
+            jpySum += item.amount;
+          } else {
+            hkdDirectSum += item.amount;
+          }
+          totalHkd += toHkd(item.amount, item.currency);
+        });
+
+        const editingItem = editingId
+          ? items.find((i) => i.id === editingId)
+          : null;
+        const selectedCurrency = editingItem
+          ? editingItem.currency
+          : defaultCurrency;
+
+        const listHtml =
+          items.length === 0
+            ? `<div class="text-center py-4 text-xs text-ink/75 bg-washi border-2 border-dashed border-ink/40 rounded-2xl">
+             尚未有消費紀錄 ✏️
+           </div>`
+            : items
+                .map((item) => {
+                  const catMeta =
+                    EXPENSE_CATEGORIES[item.category] ||
+                    EXPENSE_CATEGORIES["其他"];
+                  const hkdVal = toHkd(item.amount, item.currency);
+                  return `
+              <div class="ehon-card-sm bg-washi p-3 flex items-start justify-between gap-2.5">
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="px-2.5 py-0.5 rounded-full border-2 border-ink text-[11px] font-bold ${catMeta.color}">
+                      ${catMeta.icon} ${escapeHtml(item.category)}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full border-2 border-ink bg-washi text-[11px]">
+                      ${escapeHtml(item.payment)}
+                    </span>
+                  </div>
+                  <div class="text-sm sm:text-base font-bold leading-snug">${escapeHtml(item.title)}</div>
+                  ${item.note ? `<div class="text-xs text-ink/75 mt-0.5">${escapeHtml(item.note)}</div>` : ""}
+                </div>
+
+                <div class="text-right shrink-0 flex flex-col items-end">
+                  <div class="text-sm sm:text-base font-bold">
+                    ${item.currency === "JPY" ? "¥" : "HK$"} ${formatMoney(item.amount, item.currency === "HKD" ? 1 : 0)}
+                  </div>
+                  <div class="text-[11px] text-ink/75">
+                    ≈ HK$ ${formatMoney(hkdVal, 1)}
+                  </div>
+                  <div class="flex items-center gap-1 mt-1.5">
+                    <button
+                      type="button"
+                      onclick="startEditExpense('${prefix}', '${item.id}')"
+                      class="px-2 py-0.5 rounded-full border-2 border-ink bg-yamabuki/70 hover:bg-yamabuki text-[11px] font-bold"
+                    >
+                      編輯
+                    </button>
+                    <button
+                      type="button"
+                      onclick="deleteExpense('${item.id}')"
+                      class="px-2 py-0.5 rounded-full border-2 border-ink bg-coral/70 hover:bg-coral text-[11px] font-bold"
+                    >
+                      刪除
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+                })
+                .join("");
+
+        return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border-[3px] border-ink ${badgeBg} text-sm">${badgeEmoji}</span>
+              <div>
+                <h3 class="text-lg font-bold">${title}</h3>
+                <p class="text-xs text-ink/80">${subtitle}</p>
+              </div>
+            </div>
+            <div class="ehon-card-sm bg-yamabuki/50 px-3.5 py-1.5 text-right">
+              <div class="text-[11px] font-bold">小計（折合港幣）</div>
+              <div class="text-base sm:text-lg font-bold">
+                HK$ ${formatMoney(totalHkd, 1)}
+                <span class="text-xs font-normal text-ink/80">
+                  (${jpySum > 0 ? `¥${formatMoney(jpySum)}` : ""}${jpySum > 0 && hkdDirectSum > 0 ? " + " : ""}${hkdDirectSum > 0 ? `HK$${formatMoney(hkdDirectSum, 1)}` : ""}${jpySum === 0 && hkdDirectSum === 0 ? "¥0" : ""})
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <form onsubmit="handleExpenseFormSubmit(event, '${prefix}', ${dayNum})" class="ehon-card-sm ${formBg} p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold">
+                ${editingItem ? "✏️ 編輯消費項目" : "➕ 新增消費"}
+              </span>
+              ${
+                editingItem
+                  ? `
+                <button type="button" onclick="cancelEditExpense('${prefix}')" class="text-xs underline font-bold">取消</button>
+              `
+                  : ""
+              }
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input
+                type="text"
+                id="${prefix}-TitleInput"
+                required
+                maxlength="50"
+                placeholder="${dayNum === 0 ? "項目（例如：機票、酒店、滑雪課預約）" : "項目名稱"}"
+                value="${editingItem ? escapeHtml(editingItem.title) : ""}"
+                class="bg-washi border-[2.5px] border-ink rounded-full px-3.5 py-1.5 text-xs sm:text-sm focus:outline-none focus:bg-yamabuki/25"
+              />
+              <div class="flex gap-1.5">
+                <select
+                  id="${prefix}-CurrencyInput"
+                  aria-label="選擇幣別"
+                  class="bg-washi border-[2.5px] border-ink rounded-full px-2.5 py-1.5 text-xs sm:text-sm font-bold focus:outline-none"
+                >
+                  <option value="JPY" ${selectedCurrency === "JPY" ? "selected" : ""}>JPY ¥</option>
+                  <option value="HKD" ${selectedCurrency === "HKD" ? "selected" : ""}>HKD $</option>
+                </select>
+                <input
+                  type="number"
+                  id="${prefix}-AmountInput"
+                  required
+                  step="any"
+                  min="0.1"
+                  placeholder="金額"
+                  value="${editingItem ? editingItem.amount : ""}"
+                  class="flex-1 min-w-0 bg-washi border-[2.5px] border-ink rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold focus:outline-none focus:bg-yamabuki/25"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <select
+                id="${prefix}-CategoryInput"
+                aria-label="選擇分類"
+                class="bg-washi border-[2.5px] border-ink rounded-full px-3 py-1.5 text-xs sm:text-sm focus:outline-none"
+              >
+                ${Object.keys(EXPENSE_CATEGORIES)
+                  .map(
+                    (cat) => `
+                  <option value="${cat}" ${editingItem && editingItem.category === cat ? "selected" : ""}>
+                    ${EXPENSE_CATEGORIES[cat].icon} ${cat}
+                  </option>
+                `,
+                  )
+                  .join("")}
+              </select>
+
+              <select
+                id="${prefix}-PaymentInput"
+                aria-label="選擇付款方式"
+                class="bg-washi border-[2.5px] border-ink rounded-full px-3 py-1.5 text-xs sm:text-sm focus:outline-none"
+              >
+                ${["信用卡", "現金", "IC卡 Suica", "網上轉帳"]
+                  .map(
+                    (pay) => `
+                  <option value="${pay}" ${editingItem && editingItem.payment === pay ? "selected" : ""}>
+                    💳 ${pay}
+                  </option>
+                `,
+                  )
+                  .join("")}
+              </select>
+
+              <input
+                type="text"
+                id="${prefix}-NoteInput"
+                maxlength="60"
+                placeholder="備註（選填）"
+                value="${editingItem ? escapeHtml(editingItem.note || "") : ""}"
+                class="col-span-2 sm:col-span-1 bg-washi border-[2.5px] border-ink rounded-full px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:bg-yamabuki/25"
+              />
+            </div>
+
+            <div class="flex justify-end pt-0.5">
+              <button
+                type="submit"
+                class="ehon-btn ${editingItem ? "bg-yamabuki" : "bg-coral"} px-5 py-1.5 text-xs sm:text-sm font-bold"
+              >
+                ${editingItem ? "💾 儲存修改" : "＋ 加入消費"}
+              </button>
+            </div>
+          </form>
+
+          <div class="space-y-2.5">
+            ${listHtml}
+          </div>
+        </div>
+      `;
+      }
+
+      function renderDayExpenseSection(animate = false) {
+        const container = document.getElementById("dayExpenseSection");
+        if (!container) return;
+        const dayObj = itineraryState.find((d) => d.day === activeDay);
+
+        container.innerHTML =
+          `<div class="${animate ? "anim-pop" : ""}">` +
+          buildExpenseBlockHtml({
+            containerId: "dayExpenseSection",
+            dayNum: activeDay,
+            title: `Day ${dayObj.day} 當日消費紀錄`,
+            subtitle: dayObj.dateLabel,
+            badgeEmoji: "💴",
+            badgeBg: "bg-yamabuki",
+            formBg: "bg-wakatake/25",
+            defaultCurrency: "JPY",
+            editingId: editingDayExpenseId,
+            prefix: "dayExp",
+          }) +
+          `</div>`;
+      }
+
+      function renderPrepExpenseSection() {
+        const container = document.getElementById("prepExpenseSection");
+        if (!container) return;
+
+        container.innerHTML = buildExpenseBlockHtml({
+          containerId: "prepExpenseSection",
+          dayNum: 0,
+          title: "事前準備消費紀錄",
+          subtitle: "機票、酒店、JR Pass 兌換券及體驗預約",
+          badgeEmoji: "🎫",
+          badgeBg: "bg-coral",
+          formBg: "bg-coral/20",
+          defaultCurrency: "HKD",
+          editingId: editingPrepExpenseId,
+          prefix: "prepExp",
+        });
+      }
+
+      function handleExpenseFormSubmit(event, prefix, dayNum) {
+        event.preventDefault();
+        const title = document
+          .getElementById(`${prefix}-TitleInput`)
+          .value.trim();
+        const currency = document.getElementById(
+          `${prefix}-CurrencyInput`,
+        ).value;
+        const amount = parseFloat(
+          document.getElementById(`${prefix}-AmountInput`).value,
+        );
+        const category = document.getElementById(
+          `${prefix}-CategoryInput`,
+        ).value;
+        const payment = document.getElementById(`${prefix}-PaymentInput`).value;
+        const note = document
+          .getElementById(`${prefix}-NoteInput`)
+          .value.trim();
+
+        if (!title || isNaN(amount) || amount <= 0) return;
+
+        const currentEditId =
+          prefix === "prepExp" ? editingPrepExpenseId : editingDayExpenseId;
+
+        if (currentEditId) {
+          const target = expensesState.find((i) => i.id === currentEditId);
+          if (target) {
+            target.title = title;
+            target.currency = currency;
+            target.amount = amount;
+            target.category = category;
+            target.payment = payment;
+            target.note = note;
+          }
+          if (prefix === "prepExp") editingPrepExpenseId = null;
+          else editingDayExpenseId = null;
+        } else {
+          expensesState.push({
+            id: "exp-" + Date.now(),
+            day: dayNum,
+            title,
+            category,
+            amount,
+            currency,
+            payment,
+            note,
+          });
+        }
+
+        saveExpenses(expensesState);
+        renderDayExpenseSection(false);
+        renderPrepExpenseSection();
+        renderExpenseOverview();
+      }
+
+      function startEditExpense(prefix, id) {
+        if (prefix === "prepExp") {
+          editingPrepExpenseId = id;
+          renderPrepExpenseSection();
+        } else {
+          editingDayExpenseId = id;
+          renderDayExpenseSection(false);
+        }
+        const titleInput = document.getElementById(`${prefix}-TitleInput`);
+        if (titleInput) titleInput.focus();
+      }
+
+      function cancelEditExpense(prefix) {
+        if (prefix === "prepExp") {
+          editingPrepExpenseId = null;
+          renderPrepExpenseSection();
+        } else {
+          editingDayExpenseId = null;
+          renderDayExpenseSection(false);
+        }
+      }
+
+      function deleteExpense(id) {
+        expensesState = expensesState.filter((i) => i.id !== id);
+        if (editingDayExpenseId === id) editingDayExpenseId = null;
+        if (editingPrepExpenseId === id) editingPrepExpenseId = null;
+        saveExpenses(expensesState);
+        renderDayExpenseSection(false);
+        renderPrepExpenseSection();
+        renderExpenseOverview();
+      }
+
+      function renderExpenseOverview() {
+        let totalJpy = 0;
+        let totalDirectHkd = 0;
+        let totalAllHkd = 0;
+
+        const catTotals = {};
+        Object.keys(EXPENSE_CATEGORIES).forEach((cat) => {
+          catTotals[cat] = 0;
+        });
+
+        expensesState.forEach((item) => {
+          if (item.currency === "JPY") {
+            totalJpy += item.amount;
+          } else {
+            totalDirectHkd += item.amount;
+          }
+          const hkdVal = toHkd(item.amount, item.currency);
+          totalAllHkd += hkdVal;
+          const catKey =
+            catTotals[item.category] !== undefined ? item.category : "其他";
+          catTotals[catKey] += hkdVal;
+        });
+
+        document.getElementById("totalHkdDisplay").textContent =
+          `HK$ ${formatMoney(totalAllHkd, 1)}`;
+        document.getElementById("totalCountDisplay").textContent =
+          `共 ${expensesState.length} 筆紀錄`;
+        document.getElementById("totalJpyDisplay").textContent =
+          `¥ ${formatMoney(totalJpy)}`;
+        document.getElementById("totalDirectHkdDisplay").textContent =
+          `港幣直付：HK$ ${formatMoney(totalDirectHkd, 1)}`;
+
+        const breakdownEl = document.getElementById("categoryBreakdown");
+        const entries = Object.entries(catTotals).filter(([, val]) => val > 0);
+
+        if (entries.length === 0) {
+          breakdownEl.innerHTML = `<p class="text-xs text-center text-ink/75 py-2">尚無消費紀錄</p>`;
+          return;
+        }
+
+        entries.sort((a, b) => b[1] - a[1]);
+        breakdownEl.innerHTML = `
+        <div class="text-xs font-bold mb-2">📊 各分類開支分佈（折合港幣）</div>
+        ${entries
+          .map(([cat, hkdVal]) => {
+            const meta = EXPENSE_CATEGORIES[cat];
+            const pct =
+              totalAllHkd > 0 ? Math.round((hkdVal / totalAllHkd) * 100) : 0;
+            return `
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-bold">${meta.icon} ${cat}</span>
+                <span>HK$ ${formatMoney(hkdVal, 1)} (${pct}%)</span>
+              </div>
+              <div class="w-full h-3 bg-washi border-2 border-ink rounded-full overflow-hidden">
+                <div class="h-full ${meta.color}" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+          })
+          .join("")}
+      `;
+      }
+
+      // ==========================================
+      // 4.6 Google 試算表同步 & CSV / 表格匯出工具
+      // ==========================================
+      function buildEnrichedExpenses() {
+        return expensesState
+          .slice()
+          .sort((a, b) => a.day - b.day)
+          .map((item) => {
+            const dayObj = itineraryState.find((d) => d.day === item.day);
+            const dateLabel =
+              item.day === 0
+                ? "事前準備"
+                : dayObj
+                  ? dayObj.dateLabel
+                  : `Day ${item.day}`;
+            const dayLabel = item.day === 0 ? "事前準備" : `Day ${item.day}`;
+            return {
+              ...item,
+              dateLabel,
+              dayLabel,
+              hkdAmount: Number(toHkd(item.amount, item.currency).toFixed(2)),
+            };
+          });
+      }
+
+      async function syncToGoogleSheets() {
+        const urlInput = document.getElementById("gasUrlInput");
+        const badge = document.getElementById("syncStatusBadge");
+        const timeText = document.getElementById("lastSyncTimeText");
+        const btn = document.getElementById("syncNowBtn");
+        const url = urlInput.value.trim();
+
+        if (!url) {
+          badge.textContent = "⚠️ 請先貼上網址";
+          badge.className = "ehon-pill bg-coral px-3 py-0.5 text-xs font-bold";
+          urlInput.focus();
+          return;
+        }
+
+        try {
+          localStorage.setItem(GAS_URL_STORAGE_KEY, url);
+        } catch (e) {}
+
+        const nowStr = new Date().toLocaleString("zh-HK", { hour12: false });
+        const payload = {
+          syncedAt: nowStr,
+          rate100JpyToHkd: jpyTo100HkdRate,
+          expenses: buildEnrichedExpenses(),
+          checklists: checklistsState,
+          restaurants: restaurantsState,
+          itinerary: itineraryState,
+        };
+
+        btn.disabled = true;
+        badge.textContent = "⏳ 同步中...";
+        badge.className = "ehon-pill bg-yamabuki px-3 py-0.5 text-xs font-bold";
+
+        try {
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+          });
+
+          try {
+            localStorage.setItem(LAST_SYNC_STORAGE_KEY, nowStr);
+          } catch (e) {}
+
+          badge.textContent = "✅ 已同步";
+          badge.className =
+            "ehon-pill bg-wakatake px-3 py-0.5 text-xs font-bold";
+          timeText.textContent = `最後同步：${nowStr}（共 ${payload.expenses.length} 筆）`;
+        } catch (err) {
+          badge.textContent = "❌ 同步失敗";
+          badge.className = "ehon-pill bg-coral px-3 py-0.5 text-xs font-bold";
+          timeText.textContent = "連線失敗，請檢查網址。";
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function exportExpensesCsv() {
+        const rows = buildEnrichedExpenses();
+        const header = [
+          "日期",
+          "階段/行程日",
+          "項目名稱",
+          "分類",
+          "原始金額",
+          "幣別",
+          "折合港幣(HKD)",
+          "付款方式",
+          "備註",
+        ];
+        const csvLines = [
+          header.join(","),
+          ...rows.map((r) =>
+            [
+              `"${r.dateLabel}"`,
+              `"${r.dayLabel}"`,
+              `"${String(r.title).replace(/"/g, '""')}"`,
+              `"${r.category}"`,
+              r.amount,
+              `"${r.currency}"`,
+              r.hkdAmount,
+              `"${r.payment}"`,
+              `"${String(r.note || "").replace(/"/g, '""')}"`,
+            ].join(","),
+          ),
+        ];
+
+        const blob = new Blob(["\uFEFF" + csvLines.join("\n")], {
+          type: "text/csv;charset=utf-8;",
+        });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "2027_北海道雪國行程消費紀錄.csv";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      function copyExpensesTsv() {
+        const rows = buildEnrichedExpenses();
+        const header = [
+          "日期",
+          "階段/行程日",
+          "項目名稱",
+          "分類",
+          "原始金額",
+          "幣別",
+          "折合港幣(HKD)",
+          "付款方式",
+          "備註",
+        ];
+        const tsvLines = [
+          header.join("\t"),
+          ...rows.map((r) =>
+            [
+              r.dateLabel,
+              r.dayLabel,
+              r.title,
+              r.category,
+              r.amount,
+              r.currency,
+              r.hkdAmount,
+              r.payment,
+              r.note || "",
+            ].join("\t"),
+          ),
+        ];
+
+        const textarea = document.createElement("textarea");
+        textarea.value = tsvLines.join("\n");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand("copy");
+          const timeText = document.getElementById("lastSyncTimeText");
+          if (timeText) timeText.textContent = "✨ 已複製表格至剪貼簿";
+        } catch (e) {}
+        document.body.removeChild(textarea);
+      }
+
+      // ==========================================
+      // 5. 互動打勾清單（自動合併預設新增項目 + localStorage 儲存）
+      // ==========================================
+      const STORAGE_KEY = "hokkaido_2027_checklists_v1";
+
+      function loadChecklists() {
+        const fresh = JSON.parse(JSON.stringify(defaultChecklists));
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) return fresh;
+
+          const savedLists = JSON.parse(saved);
+          return fresh.map((defList) => {
+            const oldList = savedLists.find((l) => l.id === defList.id);
+            if (!oldList) return defList;
+
+            const mergedItems = defList.items.map((defItem) => {
+              const matched = oldList.items.find(
+                (o) =>
+                  o.text === defItem.text || (o.id === defItem.id && !o.custom),
+              );
+              return matched ? { ...defItem, done: matched.done } : defItem;
+            });
+
+            const customItems = oldList.items.filter((o) => o.custom);
+            return { ...defList, items: [...mergedItems, ...customItems] };
+          });
+        } catch (e) {
+          return fresh;
+        }
+      }
+
+      function saveChecklists(data) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      let checklistsState = loadChecklists();
+
+      function renderChecklists() {
+        const container = document.getElementById("checklistContainer");
+        container.innerHTML = checklistsState
+          .map((list) => {
+            const total = list.items.length;
+            const completed = list.items.filter((i) => i.done).length;
+            const percent =
+              total === 0 ? 0 : Math.round((completed / total) * 100);
+
+            const itemsHtml = list.items
+              .map(
+                (item) => `
+          <li class="flex items-start justify-between gap-2 py-2 border-b-2 border-dashed border-ink/20 last:border-none">
+            <label class="flex items-start gap-2.5 cursor-pointer flex-1 select-none">
+              <input
+                type="checkbox"
+                ${item.done ? "checked" : ""}
+                onchange="toggleChecklistItem('${list.id}', '${item.id}')"
+                class="mt-0.5 w-5 h-5 shrink-0 accent-[#3E3A39] rounded border-2 border-ink cursor-pointer"
+              />
+              <span class="text-xs sm:text-sm leading-snug transition-colors ${item.done ? "line-through text-ink/50" : "text-ink"}">
+                ${escapeHtml(item.text)}
+              </span>
+            </label>
+            ${
+              item.custom
+                ? `
+              <button
+                type="button"
+                onclick="deleteChecklistItem('${list.id}', '${item.id}')"
+                aria-label="刪除此項目"
+                class="text-xs px-2 py-0.5 rounded-full border-2 border-ink bg-coral/60 hover:bg-coral shrink-0"
+              >
+                ✕
+              </button>
+            `
+                : ""
+            }
+          </li>
+        `,
+              )
+              .join("");
+
+            return `
+          <div class="ehon-card p-5 bg-washi">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border-[3px] border-ink ${list.badgeColor} text-base shrink-0">
+                  ${list.icon}
+                </span>
+                <div>
+                  <h3 class="text-lg sm:text-xl font-bold">${list.title}</h3>
+                  <p class="text-xs text-ink/80">${list.subtitle}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="resetSingleChecklist('${list.id}')"
+                class="ehon-btn bg-washi hover:bg-yamabuki px-2.5 py-1 text-[11px] shrink-0"
+              >
+                重設勾選
+              </button>
+            </div>
+
+            <div class="my-3">
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>完成進度：${completed} / ${total} 項</span>
+                <span>${percent}%</span>
+              </div>
+              <div class="w-full h-4 bg-washi border-[3px] border-ink rounded-full overflow-hidden">
+                <div
+                  class="h-full ${list.badgeColor} transition-all duration-300"
+                  style="width: ${percent}%"
+                ></div>
+              </div>
+            </div>
+
+            <ul class="mt-2">
+              ${itemsHtml}
+            </ul>
+
+            <form onsubmit="addChecklistItem(event, '${list.id}')" class="mt-3 pt-2 flex gap-2">
+              <input
+                type="text"
+                id="input-${list.id}"
+                placeholder="＋ 新增自訂項目..."
+                maxlength="80"
+                class="flex-1 min-w-0 bg-washi border-[3px] border-ink rounded-full px-3.5 py-1.5 text-xs sm:text-sm focus:outline-none focus:bg-yamabuki/25"
+              />
+              <button
+                type="submit"
+                class="ehon-btn ${list.badgeColor} px-4 py-1.5 text-xs sm:text-sm font-bold shrink-0"
+              >
+                新增
+              </button>
+            </form>
+          </div>
+        `;
+          })
+          .join("");
+      }
+
+      function toggleChecklistItem(listId, itemId) {
+        const list = checklistsState.find((l) => l.id === listId);
+        if (!list) return;
+        const item = list.items.find((i) => i.id === itemId);
+        if (item) {
+          item.done = !item.done;
+          saveChecklists(checklistsState);
+          renderChecklists();
+        }
+      }
+
+      function addChecklistItem(event, listId) {
+        event.preventDefault();
+        const input = document.getElementById(`input-${listId}`);
+        const val = input.value.trim();
+        if (!val) return;
+
+        const list = checklistsState.find((l) => l.id === listId);
+        if (list) {
+          list.items.push({
+            id: "custom-" + Date.now(),
+            text: val,
+            done: false,
+            custom: true,
+          });
+          saveChecklists(checklistsState);
+          renderChecklists();
+        }
+      }
+
+      function deleteChecklistItem(listId, itemId) {
+        const list = checklistsState.find((l) => l.id === listId);
+        if (!list) return;
+        list.items = list.items.filter((i) => i.id !== itemId);
+        saveChecklists(checklistsState);
+        renderChecklists();
+      }
+
+      function resetSingleChecklist(listId) {
+        const list = checklistsState.find((l) => l.id === listId);
+        if (!list) return;
+        list.items.forEach((i) => {
+          i.done = false;
+        });
+        saveChecklists(checklistsState);
+        renderChecklists();
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement("div");
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      // ==========================================
+      // 6. 頁面初始化執行
+      // ==========================================
+      window.addEventListener("DOMContentLoaded", () => {
+        const rateInput = document.getElementById("exchangeRateInput");
+        if (rateInput) {
+          rateInput.value = jpyTo100HkdRate;
+          rateInput.addEventListener("input", (e) => {
+            const val = parseFloat(e.target.value);
+            if (!isNaN(val) && val > 0) {
+              jpyTo100HkdRate = val;
+              try {
+                localStorage.setItem(RATE_STORAGE_KEY, String(val));
+              } catch (err) {}
+              renderAllFxCalculators();
+              renderDayExpenseSection(false);
+              renderPrepExpenseSection();
+              renderExpenseOverview();
+            }
+          });
+        }
+
+        try {
+          const savedGasUrl = localStorage.getItem(GAS_URL_STORAGE_KEY);
+          const savedSyncTime = localStorage.getItem(LAST_SYNC_STORAGE_KEY);
+          if (savedGasUrl) {
+            document.getElementById("gasUrlInput").value = savedGasUrl;
+          }
+          if (savedSyncTime) {
+            document.getElementById("lastSyncTimeText").textContent =
+              `上次同步：${savedSyncTime}`;
+          }
+        } catch (e) {}
+
+        updateJapanClock();
+        setInterval(updateJapanClock, 10000);
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        renderAllFxCalculators();
+        renderDayTabs();
+        renderDayContent(false);
+        renderFoodAreaFilters();
+        renderRestaurants();
+        renderPrepExpenseSection();
+        renderExpenseOverview();
+        renderChecklists();
+      });
+    </script>
+  </body>
+</html>
