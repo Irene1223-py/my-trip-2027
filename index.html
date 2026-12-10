@@ -109,6 +109,15 @@
         scrollbar-width: none;
       }
 
+      /* 路線圖站點互動樣式 */
+      .rail-station-node {
+        cursor: pointer;
+        transition: transform 0.15s ease;
+      }
+      .rail-station-node:hover {
+        filter: brightness(1.03);
+      }
+
       /* 繪本微動畫 */
       @keyframes gentleFloat {
         0%,
@@ -1377,7 +1386,7 @@
       </section>
 
       <!-- ============================================================ -->
-      <!-- 分頁六：資訊 (完整航班資訊與住宿資訊)                         -->
+      <!-- 分頁六：資訊 (完整航班資訊、住宿資訊與北海道鐵路＆JR地圖)      -->
       <!-- ============================================================ -->
       <section id="panel-info" class="tab-panel hidden space-y-6 anim-pop">
         <div class="flex items-center justify-between px-1">
@@ -1579,6 +1588,159 @@
             </div>
           </div>
         </div>
+
+        <!-- ============================================================ -->
+        <!-- 新增：北海道鐵路 ＆ JR 路線圖 互動式日系繪本卡片              -->
+        <!-- ============================================================ -->
+        <div class="ehon-card p-5 bg-washi">
+          <!-- 1. 標題列 -->
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <!-- 手繪 JR 特急火車 SVG 圖示 -->
+              <svg
+                viewBox="0 0 56 44"
+                class="w-12 h-10 shrink-0 anim-train"
+                aria-hidden="true"
+              >
+                <line
+                  x1="4"
+                  y1="38"
+                  x2="52"
+                  y2="38"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="7"
+                  y="10"
+                  width="42"
+                  height="24"
+                  rx="9"
+                  fill="#FFFCF6"
+                  stroke="#3E3A39"
+                  stroke-width="3"
+                />
+                <rect x="9" y="23" width="38" height="5" fill="#B9DAA5" />
+                <rect x="9" y="28" width="38" height="4" fill="#F6D27A" />
+                <line
+                  x1="8"
+                  y1="23"
+                  x2="48"
+                  y2="23"
+                  stroke="#3E3A39"
+                  stroke-width="2"
+                />
+                <rect
+                  x="13"
+                  y="14"
+                  width="9"
+                  height="6"
+                  rx="2.5"
+                  fill="#A8D3E6"
+                  stroke="#3E3A39"
+                  stroke-width="2"
+                />
+                <rect
+                  x="25"
+                  y="14"
+                  width="9"
+                  height="6"
+                  rx="2.5"
+                  fill="#A8D3E6"
+                  stroke="#3E3A39"
+                  stroke-width="2"
+                />
+                <circle
+                  cx="42"
+                  cy="17"
+                  r="3"
+                  fill="#F6D27A"
+                  stroke="#3E3A39"
+                  stroke-width="2"
+                />
+                <circle cx="17" cy="36" r="4" fill="#3E3A39" />
+                <circle cx="39" cy="36" r="4" fill="#3E3A39" />
+              </svg>
+              <div class="min-w-0">
+                <h3 class="text-lg sm:text-xl font-bold">
+                  北海道鐵路 ＆ JR 路線圖
+                </h3>
+                <p class="text-xs text-ink/80">
+                  涵蓋本次行程主要 JR 路線與札幌地下鐵轉乘參考
+                </p>
+              </div>
+            </div>
+            <span class="ehon-pill bg-mizu px-3 py-1 text-xs font-bold shrink-0"
+              >路線一覽</span
+            >
+          </div>
+
+          <!-- 2. 雙視圖切換藥丸按鈕（模仿行程頁日期藥丸按鈕樣式） -->
+          <div
+            role="tablist"
+            aria-label="切換鐵路路線圖視圖"
+            class="flex gap-2 overflow-x-auto no-scrollbar py-1.5 mb-3"
+          >
+            <button
+              type="button"
+              id="railTab-hokkaido"
+              role="tab"
+              aria-selected="true"
+              onclick="switchRailMapView('hokkaido')"
+              class="ehon-btn bg-coral font-bold -translate-y-0.5 px-3.5 py-2 text-xs sm:text-sm shrink-0"
+            >
+              🗺️ 北海道廣域 JR 路線圖
+            </button>
+            <button
+              type="button"
+              id="railTab-sapporo"
+              role="tab"
+              aria-selected="false"
+              onclick="switchRailMapView('sapporo')"
+              class="ehon-btn bg-washi hover:bg-yamabuki/60 px-3.5 py-2 text-xs sm:text-sm shrink-0"
+            >
+              🚇 札幌市區 JR・地下鐵轉乘圖
+            </button>
+          </div>
+
+          <!-- 3. 精細自繪日系繪本風 SVG 路線圖展示區 -->
+          <div
+            id="railMapSvgContainer"
+            class="rounded-[20px] border-[3px] border-ink bg-mizu/20 p-2 sm:p-3 overflow-hidden"
+          >
+            <!-- 由 JS 渲染廣域 JR 路線圖或札幌市區轉乘圖 -->
+          </div>
+
+          <!-- 4. 互動站點資訊卡（點擊路線圖站點即時更新） -->
+          <div id="railStationCard" class="mt-3.5">
+            <!-- 由 JS 渲染所選站點的路線編號、搭乘時間與行程 Day 貼士 -->
+          </div>
+
+          <!-- 5. 官方 PDF / 路線圖快捷連結 -->
+          <div
+            class="mt-4 pt-3.5 border-t-[2.5px] border-dashed border-ink/30 flex flex-wrap gap-2"
+          >
+            <a
+              href="https://www.jrhokkaido.co.jp/global/chinese/travel/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ehon-btn bg-wakatake/65 hover:bg-yamabuki px-3.5 py-1.5 text-xs font-bold inline-flex items-center gap-1.5"
+            >
+              <span>🚃</span>
+              <span>JR 北海道官方繁體中文路線圖／時刻表 ↗</span>
+            </a>
+            <a
+              href="https://www.city.sapporo.jp/st/s107/108625.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ehon-btn bg-mizu/55 hover:bg-yamabuki px-3.5 py-1.5 text-xs font-bold inline-flex items-center gap-1.5"
+            >
+              <span>🚇</span>
+              <span>札幌市營地下鐵路線圖 ↗</span>
+            </a>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -1638,7 +1800,8 @@
               time: "09:15 – 15:00",
               place: "香港 HKG ➔ 札幌新千歲機場 CTS",
               address: "北海道千歲市美々 新千歲機場國際線航廈",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport",
               transport: "直航飛機",
               transportColor: "bg-coral",
               mustGo: false,
@@ -1649,7 +1812,8 @@
               time: "15:30 – 17:00",
               place: "前往 KOKO HOTEL 札幌すすきの 2nd 辦理入住",
               address: "〒064-0806 北海道札幌市中央區南6條西5丁目12-1",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=KOKO+HOTEL+Sapporo+Susukino+2nd",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=KOKO+HOTEL+Sapporo+Susukino+2nd",
               transport: "JR 快速 ＋ 地鐵南北線",
               transportColor: "bg-mizu",
               mustGo: false,
@@ -1660,7 +1824,8 @@
               time: "18:00 – 21:00",
               place: "狸小路商店街・湯咖哩／成吉思汗烤肉",
               address: "北海道札幌市中央區南2條・南3條西1～7丁目",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Tanukikoji+Shopping+Street+Sapporo",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Tanukikoji+Shopping+Street+Sapporo",
               transport: "地下鐵 / 步行",
               transportColor: "bg-yamabuki",
               mustGo: true,
@@ -1693,7 +1858,8 @@
               time: "08:30 – 14:30",
               place: "【路線 A】JR 特急往旭川 ➔ 旭山動物園（企鵝散步）",
               address: "北海道旭川市東旭川町倉沼",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Asahiyama+Zoo",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Asahiyama+Zoo",
               transport: "JR 特急 ＋ 巴士",
               transportColor: "bg-mizu",
               mustGo: true,
@@ -1704,7 +1870,8 @@
               time: "10:30 – 16:30",
               place: "【路線 B】市區熱身：札幌站商圈 ＋ 白色戀人公園",
               address: "北海道札幌市西區宮の沢2條2丁目11-36",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Shiroi+Koibito+Park",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Shiroi+Koibito+Park",
               transport: "地下鐵東西線",
               transportColor: "bg-yamabuki",
               mustGo: false,
@@ -1715,7 +1882,8 @@
               time: "18:30 – 20:30",
               place: "札幌市區・薄野／狸小路晚餐",
               address: "北海道札幌市中央區南4條西3丁目（薄野周邊）",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Susukino+Sapporo",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Susukino+Sapporo",
               transport: "地下鐵 / 步行",
               transportColor: "bg-yamabuki",
               mustGo: false,
@@ -1744,7 +1912,8 @@
               time: "09:30 – 13:00",
               place: "札幌集合出發 ➔ 星野 TOMAMU 度假村",
               address: "北海道勇拂郡占冠村字中トマム",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Hoshino+Resorts+TOMAMU",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Hoshino+Resorts+TOMAMU",
               transport: "一日團專車巴士",
               transportColor: "bg-wakatake",
               mustGo: false,
@@ -1755,7 +1924,8 @@
               time: "13:30 – 16:45",
               place: "TOMAMU 度假村雪景漫步・霧冰平台／微笑海灘",
               address: "星野 TOMAMU 度假村內",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Hoshino+Resorts+TOMAMU",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Hoshino+Resorts+TOMAMU",
               transport: "度假村接駁車",
               transportColor: "bg-wakatake",
               mustGo: false,
@@ -1766,7 +1936,8 @@
               time: "17:00 – 21:30",
               place: "TOMAMU 愛絲冰城（Ice Village）夜間點燈 ➔ 返回札幌",
               address: "星野 TOMAMU 度假村 愛絲冰城",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Ice+Village+Tomamu",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Ice+Village+Tomamu",
               transport: "一日團專車巴士",
               transportColor: "bg-coral",
               mustGo: true,
@@ -1796,7 +1967,8 @@
               time: "09:00 – 12:30",
               place: "千歲 North Snow Land・Snowmobile 雪地電單車",
               address: "北海道千歲市蘭越26",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=North+Snow+Land+in+Chitose",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=North+Snow+Land+in+Chitose",
               transport: "KKday 專車巴士",
               transportColor: "bg-wakatake",
               mustGo: true,
@@ -1807,7 +1979,8 @@
               time: "13:30 – 18:00",
               place: "千歲・支笏湖冰濤祭（日景藍冰 ＋ 16:30 點燈）",
               address: "北海道千歲市支笏湖溫泉",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Lake+Shikotsu+Ice+Festival",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Lake+Shikotsu+Ice+Festival",
               transport: "KKday 專車巴士",
               transportColor: "bg-wakatake",
               mustGo: true,
@@ -1818,7 +1991,8 @@
               time: "18:30 – 20:30",
               place: "隨團返回札幌市區・自由晚餐",
               address: "北海道札幌市中央區（札幌站／大通／薄野下車點）",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Susukino+Sapporo",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Susukino+Sapporo",
               transport: "KKday 專車巴士",
               transportColor: "bg-wakatake",
               mustGo: false,
@@ -1848,7 +2022,8 @@
               time: "09:30 – 12:00",
               place: "北海道神宮 ＋ 圓山公園雪道散步",
               address: "北海道札幌市中央區宮ヶ丘474",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Hokkaido+Jingu",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Hokkaido+Jingu",
               transport: "地下鐵東西線",
               transportColor: "bg-yamabuki",
               mustGo: true,
@@ -1859,7 +2034,8 @@
               time: "14:00 – 18:30",
               place: "第 77 屆札幌雪祭開幕・大通公園主會場（1–12 丁目）",
               address: "北海道札幌市中央區大通西1～12丁目",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Odori+Park+Sapporo",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Odori+Park+Sapporo",
               transport: "地下鐵 / 步行",
               transportColor: "bg-yamabuki",
               mustGo: true,
@@ -1870,7 +2046,8 @@
               time: "19:00 – 21:00",
               place: "札幌雪祭・薄野冰雕會場（すすきの会場）",
               address: "北海道札幌市中央區南4條～南7條西3・4丁目（站前通）",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Susukino+Site+Sapporo+Snow+Festival",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Susukino+Site+Sapporo+Snow+Festival",
               transport: "步行",
               transportColor: "bg-yamabuki",
               mustGo: true,
@@ -1899,7 +2076,8 @@
               time: "08:30 – 09:30",
               place: "前往「札幌手稻滑雪場（Sapporo Teine）」",
               address: "北海道札幌市手稻區手稻本町593-3",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Sapporo+Teine+Ski+Resort",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Sapporo+Teine+Ski+Resort",
               transport: "JR ＋ 接駁巴士",
               transportColor: "bg-mizu",
               mustGo: false,
@@ -1910,7 +2088,8 @@
               time: "10:00 – 15:30",
               place: "租借全套雪具 ＋ 新手滑雪教練課／初級雪道練習",
               address: "札幌手稻滑雪場 Olympia 滑雪中心",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Sapporo+Teine+Ski+Resort",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Sapporo+Teine+Ski+Resort",
               transport: "滑雪場體驗",
               transportColor: "bg-coral",
               mustGo: true,
@@ -1921,7 +2100,8 @@
               time: "16:30 – 20:00",
               place: "返回市區・札幌味噌拉麵晚餐放鬆",
               address: "北海道札幌市中央區南5條西3丁目（元祖札幌拉麵橫丁）",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Ganso+Sapporo+Ramen+Yokocho",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Ganso+Sapporo+Ramen+Yokocho",
               transport: "巴士 ＋ JR / 地鐵",
               transportColor: "bg-wakatake",
               mustGo: false,
@@ -1951,7 +2131,8 @@
               time: "11:30 – 12:15",
               place: "札幌站 ➔ JR 小樽站（沿海雪景鐵道）",
               address: "北海道小樽市稻穗2丁目22-15",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Otaru+Station",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Otaru+Station",
               transport: "JR 快速列車",
               transportColor: "bg-mizu",
               mustGo: false,
@@ -1962,7 +2143,8 @@
               time: "12:30 – 16:45",
               place: "堺町通商店街（北一硝子・北菓樓・六花亭・音樂盒堂）",
               address: "北海道小樽市堺町",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Sakaimachi+Street+Otaru",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Sakaimachi+Street+Otaru",
               transport: "步行",
               transportColor: "bg-yamabuki",
               mustGo: false,
@@ -1973,7 +2155,8 @@
               time: "17:00 – 19:30",
               place: "小樽雪燈之路開幕夜（小樽運河・舊手宮線）",
               address: "北海道小樽市港町 小樽運河",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Otaru+Canal",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Otaru+Canal",
               transport: "步行",
               transportColor: "bg-yamabuki",
               mustGo: true,
@@ -1984,7 +2167,8 @@
               time: "19:45 – 21:15",
               place: "小樽壽司屋通晚餐 ➔ 搭 JR 返回札幌",
               address: "北海道小樽市花園1丁目・稻穗1丁目",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Otaru+Sushiya+Dori",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Otaru+Sushiya+Dori",
               transport: "JR 快速列車",
               transportColor: "bg-mizu",
               mustGo: false,
@@ -2014,7 +2198,8 @@
               time: "10:00 – 12:30",
               place: "大丸藤井 Central（北海道最大文具店）",
               address: "北海道札幌市中央區南1條西3丁目2",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Daimaru+Fujii+Central+Sapporo",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Daimaru+Fujii+Central+Sapporo",
               transport: "步行 / 地鐵大通站",
               transportColor: "bg-yamabuki",
               mustGo: true,
@@ -2025,7 +2210,8 @@
               time: "13:00 – 15:00",
               place: "二條市場／大通周邊海鮮丼或湯咖哩午餐",
               address: "北海道札幌市中央區南3條東1～2丁目（二條市場）",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Nijo+Market+Sapporo",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Nijo+Market+Sapporo",
               transport: "步行",
               transportColor: "bg-yamabuki",
               mustGo: false,
@@ -2034,9 +2220,11 @@
             {
               id: "d8-e3",
               time: "15:30 – 21:00",
-              place: "JR 札幌站商圈（Stellar Place / 大丸百貨）・狸小路補貨與整理行李",
+              place:
+                "JR 札幌站商圈（Stellar Place / 大丸百貨）・狸小路補貨與整理行李",
               address: "北海道札幌市中央區北5條西2～4丁目",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Sapporo+Stellar+Place",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Sapporo+Stellar+Place",
               transport: "地下鐵 / 步行",
               transportColor: "bg-yamabuki",
               mustGo: false,
@@ -2065,7 +2253,8 @@
               time: "10:00 – 11:15",
               place: "酒店退房 ➔ 前往新千歲機場 CTS",
               address: "北海道千歲市美々 新千歲機場",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport",
               transport: "地鐵 ＋ JR 快速 Airport",
               transportColor: "bg-mizu",
               mustGo: false,
@@ -2076,7 +2265,8 @@
               time: "11:30 – 14:15",
               place: "新千歲機場商店區（拉麵道場・限定手信最後衝刺）",
               address: "新千歲機場國內線航廈 2F・3F",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Hokkaido+Ramen+Dojo+New+Chitose+Airport",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Hokkaido+Ramen+Dojo+New+Chitose+Airport",
               transport: "機場內步行",
               transportColor: "bg-yamabuki",
               mustGo: true,
@@ -2087,7 +2277,8 @@
               time: "15:20 – 20:40",
               place: "札幌新千歲 CTS ➔ 香港 HKG",
               address: "香港赤鱲角國際機場 HKG",
-              mapUrl: "https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport",
               transport: "直航飛機",
               transportColor: "bg-coral",
               mustGo: false,
@@ -2258,62 +2449,52 @@
       const defaultRestaurants = [
         {
           id: "rest-1",
-          name: "湯咖哩 GARAKU 札幌本店",
+          name: "Soup Curry TREASURE（スープカレー トレジャー）",
           area: "札幌",
           category: "湯咖哩",
-          dish: "嫩雞腿蔬菜湯咖哩（とろとろ炙り焙煎角煮 / チキン）＋ 炙燒芝士黃薑飯",
-          hours: "11:30–15:30, 17:00–21:00｜約 ¥1,600",
-          address: "北海道札幌市中央區南2條西2丁目6-1 おくむらビル B1",
-          mapUrl: "https://maps.google.com/?q=Soup+Curry+GARAKU+Sapporo",
-          note: "狸小路附近超人氣排隊名店，建議開門前 20 分鐘先抽整理券。",
+          dish: "黃金漢堡排湯咖哩 / 炸雞腿蔬菜湯咖哩（秘製高湯湯底）",
+          hours: "11:30–15:30, 17:00–21:30｜約 ¥1,600",
+          address: "北海道札幌市中央區南2條西1丁目8-2 アスカビル 1F",
+          mapUrl: "https://maps.google.com/?q=Soup+Curry+TREASURE+Sapporo",
+          note: "GARAKU 的姐妹店，湯底加入秘製醬汁更濃郁鮮甜，狸小路1丁目附近。",
         },
         {
           id: "rest-2",
-          name: "Suage+ 湯咖哩（スープカレー Suage+）",
+          name: "SAVOY EZO（サヴォイ エゾ）",
           area: "札幌",
-          category: "湯咖哩",
-          dish: "知床雞肉串與野菜湯咖哩（パリパリ知床鶏と野菜カレー）",
-          hours: "11:30–21:30｜約 ¥1,600",
-          address: "北海道札幌市中央區南4條西5丁目 都志松ビル 2F",
-          mapUrl: "https://maps.google.com/?q=Soup+Curry+Suage+Plus+Sapporo",
-          note: "薄野商圈附近，雞皮煎得香脆、炭火串燒蔬菜非常甜。",
+          category: "日式料理",
+          dish: "東京名店傳承窯烤瑪格麗特披薩（マルゲリータ）、水手披薩（マリナーラ）",
+          hours: "11:30–15:00, 17:00–22:00｜約 ¥2,000",
+          address: "北海道札幌市中央區南3條西5丁目14 三条美松ビル 1F",
+          mapUrl: "https://maps.google.com/?q=SAVOY+EZO+Sapporo",
+          note: "東京麻布十番名店 SAVOY 登陸札幌，高溫窯烤餅皮帶焦香與嚼勁。",
         },
         {
           id: "rest-3",
-          name: "成吉思汗 達摩 本店（だるま 本店）",
+          name: "Siroya（シロヤ）",
           area: "札幌",
-          category: "燒肉/成吉思汗",
-          dish: "炭火成吉思汗小羊肉（成吉思汗）＋ 蒜泥特製醬汁",
-          hours: "17:00–23:00｜約 ¥3,500",
-          address: "北海道札幌市中央區南5條西4丁目 クリスタルビル 1F",
-          mapUrl: "https://maps.google.com/?q=Jingisukan+Daruma+Honten+Sapporo",
-          note: "札幌老字號炭火烤羊肉，幾乎無羊羶味，店內油煙較重建議把外套放進置物櫃。",
+          category: "甜點/咖啡",
+          dish: "北九州名物煉乳奶油捲（サニーパン）、歐姆蛋蛋糕（オムレット）",
+          hours: "10:00–20:00｜約 ¥300",
+          address:
+            "北海道札幌市中央區北5條西2丁目 札幌ステラプレイス / 大通周邊",
+          mapUrl: "https://maps.google.com/?q=Siroya+Bakery+Sapporo",
+          note: "人氣麵包甜點店，爆漿煉乳麵包與一口大小的鮮奶油小蛋糕非常適合當散步點心。",
         },
         {
           id: "rest-4",
-          name: "根室花丸 迴轉壽司（JR塔 Stellar Place 店）",
+          name: "Espresso D Works 札幌",
           area: "札幌",
-          category: "海鮮/壽司",
-          dish: "炙燒三文魚腩、雙層帆立貝、牡丹蝦、花咲蟹味噌湯",
-          hours: "11:00–22:00｜約 ¥3,000",
-          address: "北海道札幌市中央區北5條西2丁目 札幌ステラプレイス 6F",
-          mapUrl:
-            "https://maps.google.com/?q=Nemuro+Hanamaru+JR+Tower+Stellar+Place",
-          note: "JR 札幌站直通，先抽號碼牌再去逛街，留意手機叫號通知。",
+          category: "甜點/咖啡",
+          dish: "超鬆軟舒芙蕾厚鬆餅（スフレパンケーキ）、One Hundred 生吐司早午餐",
+          hours: "09:30–22:00｜約 ¥1,800",
+          address:
+            "北海道札幌市中央區北5條西2丁目 札幌ステラプレイス センター 6F",
+          mapUrl: "https://maps.google.com/?q=Espresso+D+Works+Sapporo",
+          note: "位於 JR 札幌站 Stellar Place 6 樓，現點現烤空氣感舒芙蕾鬆餅與手沖咖啡。",
         },
         {
           id: "rest-5",
-          name: "二條市場 大磯（海鮮丼）",
-          area: "札幌",
-          category: "海鮮/壽司",
-          dish: "海膽三文魚籽帆立貝三色丼、炭烤花魚定食",
-          hours: "07:30–15:00｜約 ¥3,200",
-          address: "北海道札幌市中央區南3條東2丁目 二條市場內",
-          mapUrl: "https://maps.google.com/?q=Nijo+Market+Ohiso+Sapporo",
-          note: "適合早午餐時段前往，海鮮新鮮份量足。",
-        },
-        {
-          id: "rest-6",
           name: "六花亭 神宮茶屋店",
           area: "札幌",
           category: "甜點/咖啡",
@@ -2324,18 +2505,7 @@
           note: "只有北海道神宮分店才吃得到的現烤紅豆麻糬餅，外脆內軟。",
         },
         {
-          id: "rest-7",
-          name: "政壽司 本店（おたる政寿司 本店）",
-          area: "小樽",
-          category: "海鮮/壽司",
-          dish: "小樽握壽司拼盤、海膽軍艦、甜蝦握壽司",
-          hours: "11:00–15:00, 17:00–21:00（週三休）｜約 ¥4,500",
-          address: "北海道小樽市花園1丁目1-1（小樽壽司屋通）",
-          mapUrl: "https://maps.google.com/?q=Otaru+Masazushi+Honten",
-          note: "小樽壽司屋通代表名店，雪燈之路期間晚餐建議提前預約。",
-        },
-        {
-          id: "rest-8",
+          id: "rest-6",
           name: "LeTAO 本店 ＆ 北菓樓 小樽本館",
           area: "小樽",
           category: "甜點/咖啡",
@@ -2344,29 +2514,6 @@
           address: "北海道小樽市堺町7-16",
           mapUrl: "https://maps.google.com/?q=LeTAO+Main+Store+Otaru",
           note: "兩間店就在堺町通對面，泡芙下午容易售罄建議早點買。",
-        },
-        {
-          id: "rest-9",
-          name: "旭川拉麵 梅光軒 本店 / 拉麵村店",
-          area: "旭川",
-          category: "拉麵",
-          dish: "旭川醬油叉燒拉麵（粗筍乾＋豚骨魚介雙湯頭）",
-          hours: "11:00–20:00｜約 ¥1,100",
-          address: "北海道旭川市2條通8丁目 ピアザビル B1（或旭川拉麵村內）",
-          mapUrl: "https://maps.google.com/?q=Baikohken+Honten+Asahikawa",
-          note: "米芝蓮推薦旭川醬油拉麵代表，表層有一層豬油鎖住熱度不易冷卻。",
-        },
-        {
-          id: "rest-10",
-          name: "一幻拉麵（えびそば一幻 新千歲機場店）",
-          area: "千歲/機場",
-          category: "拉麵",
-          dish: "鮮蝦味噌拉麵（そのまま・原味濃郁蝦湯）＋ 蝦味飯糰",
-          hours: "09:00–21:00｜約 ¥1,100",
-          address: "北海道千歲市美々 新千歲機場國內線航廈 3F 北海道拉麵道場",
-          mapUrl:
-            "https://maps.google.com/?q=Ebisoba+Ichigen+New+Chitose+Airport",
-          note: "抵達首日或返港前在機場必吃，濃郁甜蝦湯頭香氣十足。",
         },
       ];
 
@@ -4217,6 +4364,520 @@
         renderChecklists();
       }
 
+      // ==========================================
+      // 5.5 資訊頁：北海道鐵路 ＆ JR 路線圖互動模組
+      // ==========================================
+      let activeRailView = "hokkaido";
+      let selectedRailStationId = "sapporo";
+
+      const RAIL_STATIONS_INFO = {
+        sapporo: {
+          id: "sapporo",
+          name: "札幌駅（さっぽろ・Sapporo）",
+          badge: "JR 函館本線・千歲線 / 地下鐵南北線・東豐線",
+          badgeColor: "bg-coral",
+          days: "每日轉乘大樞紐",
+          travelTime:
+            "至新千歲機場約 37 分鐘｜至小樽約 33 分鐘｜至旭川約 1 小時 25 分鐘",
+          tip: "JR 札幌站與地下鐵さっぽろ站地下連通；往薄野酒店請轉乘「地下鐵南北線（綠線）」往真駒內方向，僅 2 站（約 3 分鐘）即達。",
+        },
+        cts: {
+          id: "cts",
+          name: "新千歲機場駅（新千歳空港・CTS）",
+          badge: "JR 千歲線（快速 Airport 號起終點）",
+          badgeColor: "bg-mizu",
+          days: "Day 1 抵達 / Day 9 返港",
+          travelTime:
+            "快速 Airport 號直達札幌站約 37–40 分鐘（每 12 分鐘一班）",
+          tip: "位於國內線航廈 B1；Day 1 抵達後先到 B1「JR 外籍旅客服務處」兌換 4 日 JR Pass 並劃定翌日往旭川指定席。",
+        },
+        otaru: {
+          id: "otaru",
+          name: "小樽駅（おたる・Otaru）",
+          badge: "JR 函館本線（S15）",
+          badgeColor: "bg-yamabuki",
+          days: "Day 7 小樽運河＋雪燈之路",
+          travelTime: "自札幌站搭快速 Airport / 區間快速約 33–45 分鐘",
+          tip: "過了錢函站後列車沿石狩灣海岸線行駛，去程建議坐右側靠窗位欣賞雪白海景；出站直行約 10 分鐘即達小樽運河。",
+        },
+        teine: {
+          id: "teine",
+          name: "手稻駅（ていね・Teine）",
+          badge: "JR 函館本線（S07）",
+          badgeColor: "bg-wakatake",
+          days: "Day 6 札幌手稻滑雪場",
+          travelTime: "自札幌站搭 JR 快速/普通約 10–15 分鐘",
+          tip: "出站後於南口巴士站轉乘 JR 北海道巴士（手70 系統，約 15 分鐘）直達手稻滑雪場 Olympia 滑雪中心。",
+        },
+        asahikawa: {
+          id: "asahikawa",
+          name: "旭川駅（あさひかわ・Asahikawa）",
+          badge: "JR 函館本線・富良野線（A28）",
+          badgeColor: "bg-yamabuki",
+          days: "Day 2 旭山動物園（路線 A）",
+          travelTime:
+            "自札幌站搭特急神威（Kamui）/ 丁香號（Lilac）約 1 小時 25 分鐘",
+          tip: "出站後於東口前 6 號巴士站牌轉乘旭川電氣軌道巴士（41/47 號線，約 40 分鐘）直達旭山動物園正門。",
+        },
+        tomamu: {
+          id: "tomamu",
+          name: "トマム駅（TOMAMU）",
+          badge: "JR 石勝線（K22）",
+          badgeColor: "bg-mizu",
+          days: "Day 3 星野 TOMAMU 愛絲冰城",
+          travelTime:
+            "自札幌站搭特急十勝/大空號約 1 小時 45 分鐘（本次行程為一日團專車直達）",
+          tip: "本次 Day 3 已安排一日團專車巴士往返星野 TOMAMU 度假村與愛絲冰城，無需自行轉乘鐵路，夜間返程更輕鬆！",
+        },
+        susukino: {
+          id: "susukino",
+          name: "すすきの駅（薄野・Susukino）",
+          badge: "地下鐵南北線（N08・綠線）",
+          badgeColor: "bg-coral",
+          days: "全旅程住宿據點・Day 5 薄野冰雕",
+          travelTime:
+            "距地下鐵さっぽろ（札幌）站 2 站（約 3 分鐘）｜距大通站 1 站",
+          tip: "KOKO HOTEL 札幌すすきの 2nd 所在車站！支援 iPhone Suica / ICOCA 直接拍卡進出站，步行可達狸小路與薄野冰雕會場。",
+        },
+        odori: {
+          id: "odori",
+          name: "大通駅（おおどおり・Odori）",
+          badge: "地下鐵南北線（N07）・東西線（T09）・東豐線（H08）",
+          badgeColor: "bg-yamabuki",
+          days: "Day 5 札幌雪祭主會場・Day 8 大丸藤井",
+          travelTime:
+            "三線交會轉乘樞紐｜距薄野站 1 站（亦可走地下街步行約 6 分鐘）",
+          tip: "札幌地下鐵唯一三線共構大站，出站即達大通公園雪祭主會場、札幌電視塔與大丸藤井 Central 文具店。",
+        },
+        maruyama: {
+          id: "maruyama",
+          name: "円山公園駅（圓山公園・T06）",
+          badge: "地下鐵東西線（T06・橙珊瑚線）",
+          badgeColor: "bg-coral/80",
+          days: "Day 5 北海道神宮參拜",
+          travelTime: "自大通站搭東西線往宮の沢方向 3 站（約 5 分鐘）",
+          tip: "從 3 號出口穿越白雪覆蓋的圓山公園步行約 10–15 分鐘即可抵達北海道神宮與六花亭神宮茶屋。",
+        },
+      };
+
+      function switchRailMapView(view) {
+        activeRailView = view;
+        const btnHokkaido = document.getElementById("railTab-hokkaido");
+        const btnSapporo = document.getElementById("railTab-sapporo");
+
+        if (view === "hokkaido") {
+          btnHokkaido.className =
+            "ehon-btn bg-coral font-bold -translate-y-0.5 px-3.5 py-2 text-xs sm:text-sm shrink-0";
+          btnHokkaido.setAttribute("aria-selected", "true");
+          btnSapporo.className =
+            "ehon-btn bg-washi hover:bg-yamabuki/60 px-3.5 py-2 text-xs sm:text-sm shrink-0";
+          btnSapporo.setAttribute("aria-selected", "false");
+          if (
+            ["susukino", "odori", "maruyama"].includes(selectedRailStationId)
+          ) {
+            selectedRailStationId = "sapporo";
+          }
+        } else {
+          btnSapporo.className =
+            "ehon-btn bg-coral font-bold -translate-y-0.5 px-3.5 py-2 text-xs sm:text-sm shrink-0";
+          btnSapporo.setAttribute("aria-selected", "true");
+          btnHokkaido.className =
+            "ehon-btn bg-washi hover:bg-yamabuki/60 px-3.5 py-2 text-xs sm:text-sm shrink-0";
+          btnHokkaido.setAttribute("aria-selected", "false");
+          if (
+            ["cts", "otaru", "asahikawa", "tomamu"].includes(
+              selectedRailStationId,
+            )
+          ) {
+            selectedRailStationId = "susukino";
+          }
+        }
+
+        renderRailMapSvg();
+        renderRailStationCard();
+      }
+
+      function selectRailStation(stationId) {
+        selectedRailStationId = stationId;
+        renderRailMapSvg();
+        renderRailStationCard();
+      }
+
+      function renderRailMapSvg() {
+        const host = document.getElementById("railMapSvgContainer");
+        if (!host) return;
+
+        if (activeRailView === "hokkaido") {
+          const isSel = (id) => selectedRailStationId === id;
+          host.innerHTML = `
+            <svg viewBox="0 0 640 385" class="w-full h-auto block select-none" role="img" aria-label="北海道廣域 JR 路線圖">
+              <!-- 北海道本島簡約日系繪本輪廓底圖 -->
+              <path
+                d="M115 288 L98 258 L112 224 L82 204 L118 182 L175 178 L232 132 L275 42 L318 46 L368 112 L462 152 L532 142 L542 174 L506 205 L518 228 L452 246 L388 308 L352 268 L286 262 L236 296 L186 276 L154 316 L112 318 Z"
+                fill="#FFFCF6"
+                stroke="#3E3A39"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+              />
+
+              <!-- 4日 JR Pass 有效範圍淡底圈 -->
+              <ellipse
+                cx="265"
+                cy="185"
+                rx="156"
+                ry="88"
+                fill="#B9DAA5"
+                fill-opacity="0.28"
+                stroke="#3E3A39"
+                stroke-width="2.5"
+                stroke-dasharray="7 5"
+              />
+
+              <!-- 圖例框（左上角） -->
+              <rect x="14" y="14" width="224" height="106" rx="16" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
+              <text x="26" y="34" font-size="12" font-weight="bold" fill="#3E3A39">🎫 札幌-富良野 4日周遊券範圍</text>
+              <line x1="26" y1="48" x2="54" y2="48" stroke="#F2A497" stroke-width="5" stroke-linecap="round" />
+              <text x="62" y="52" font-size="11" font-weight="bold" fill="#3E3A39">函館本線（小樽–札幌–旭川）</text>
+              <line x1="26" y1="68" x2="54" y2="68" stroke="#A8D3E6" stroke-width="5" stroke-linecap="round" />
+              <text x="62" y="72" font-size="11" font-weight="bold" fill="#3E3A39">千歲線（札幌–新千歲機場）</text>
+              <line x1="26" y1="88" x2="54" y2="88" stroke="#B9DAA5" stroke-width="5" stroke-linecap="round" />
+              <text x="62" y="92" font-size="11" font-weight="bold" fill="#3E3A39">石勝線（往 TOMAMU / 帶廣）</text>
+              <line x1="26" y1="106" x2="54" y2="106" stroke="#3E3A39" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round" />
+              <text x="62" y="110" font-size="11" fill="#3E3A39">富良野線（旭川–美瑛–富良野）</text>
+
+              <!-- 路線 1：函館本線（小樽 ⇄ 手稻 ⇄ 札幌 ⇄ 岩見澤 ⇄ 瀧川 ⇄ 旭川） -->
+              <path
+                d="M128 196 L172 198 L216 202 L262 182 L302 152 L348 122"
+                fill="none"
+                stroke="#3E3A39"
+                stroke-width="9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M128 196 L172 198 L216 202 L262 182 L302 152 L348 122"
+                fill="none"
+                stroke="#F2A497"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <text x="262" y="146" font-size="10.5" font-weight="bold" fill="#3E3A39" transform="rotate(-33 262 146)">特急神威 / 丁香號</text>
+
+              <!-- 路線 2：千歲線（札幌 ⇄ 南千歲 ⇄ 新千歲機場 / 苫小牧） -->
+              <path
+                d="M216 202 L248 242 L236 274"
+                fill="none"
+                stroke="#3E3A39"
+                stroke-width="9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M216 202 L248 242 L236 274"
+                fill="none"
+                stroke="#A8D3E6"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M248 242 L274 248"
+                fill="none"
+                stroke="#3E3A39"
+                stroke-width="9"
+                stroke-linecap="round"
+              />
+              <path
+                d="M248 242 L274 248"
+                fill="none"
+                stroke="#A8D3E6"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
+
+              <!-- 路線 3：石勝線（南千歲 ⇄ 占冠 ⇄ TOMAMU ⇄ 新得 ⇄ 帶廣） -->
+              <path
+                d="M248 242 L314 234 L366 226 L416 218 L462 224"
+                fill="none"
+                stroke="#3E3A39"
+                stroke-width="8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M248 242 L314 234 L366 226 L416 218 L462 224"
+                fill="none"
+                stroke="#B9DAA5"
+                stroke-width="4.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+              <!-- 路線 4：富良野線（旭川 ⇄ 美瑛 ⇄ 富良野 輔助虛線） -->
+              <path
+                d="M348 122 L348 158 L346 192"
+                fill="none"
+                stroke="#3E3A39"
+                stroke-width="3.5"
+                stroke-dasharray="5 4"
+                stroke-linecap="round"
+              />
+
+              <!-- 次要非互動節點 -->
+              <circle cx="262" cy="182" r="5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="270" y="188" font-size="10" fill="#3E3A39">岩見澤</text>
+
+              <circle cx="302" cy="152" r="5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="310" y="156" font-size="10" fill="#3E3A39">瀧川</text>
+
+              <circle cx="348" cy="158" r="4.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2" />
+              <text x="356" y="162" font-size="10" fill="#3E3A39">美瑛</text>
+
+              <circle cx="346" cy="192" r="5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="355" y="196" font-size="10" font-weight="bold" fill="#3E3A39">富良野</text>
+
+              <circle cx="248" cy="242" r="6" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="195" y="246" font-size="10" font-weight="bold" fill="#3E3A39">南千歲</text>
+
+              <circle cx="314" cy="234" r="4.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2" />
+              <text x="304" y="250" font-size="9.5" fill="#3E3A39">占冠</text>
+
+              <circle cx="462" cy="224" r="5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="452" y="241" font-size="10" fill="#3E3A39">帶廣</text>
+
+              <!-- 互動重點車站：小樽 -->
+              <g class="rail-station-node" onclick="selectRailStation('otaru')">
+                <circle cx="128" cy="196" r="${isSel("otaru") ? 13 : 9}" fill="${isSel("otaru") ? "#F6D27A" : "#FFFCF6"}" stroke="#3E3A39" stroke-width="3" />
+                <circle cx="128" cy="196" r="4" fill="#3E3A39" />
+                <rect x="26" y="176" width="90" height="36" rx="10" fill="${isSel("otaru") ? "#F6D27A" : "#FFFCF6"}" stroke="#3E3A39" stroke-width="2.5" />
+                <text x="71" y="192" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3E3A39">小樽 Otaru</text>
+                <text x="71" y="205" text-anchor="middle" font-size="9.5" fill="#3E3A39">運河/雪燈之路</text>
+              </g>
+
+              <!-- 互動重點車站：手稻 -->
+              <g class="rail-station-node" onclick="selectRailStation('teine')">
+                <circle cx="172" cy="198" r="${isSel("teine") ? 11 : 8}" fill="${isSel("teine") ? "#B9DAA5" : "#FFFCF6"}" stroke="#3E3A39" stroke-width="3" />
+                <rect x="122" y="213" width="76" height="32" rx="9" fill="${isSel("teine") ? "#B9DAA5" : "#FFFCF6"}" stroke="#3E3A39" stroke-width="2.5" />
+                <text x="160" y="227" text-anchor="middle" font-size="11" font-weight="bold" fill="#3E3A39">手稻 Teine</text>
+                <text x="160" y="239" text-anchor="middle" font-size="9" fill="#3E3A39">⛷️ 滑雪場</text>
+              </g>
+
+              <!-- 互動重點車站：札幌 -->
+              <g class="rail-station-node" onclick="selectRailStation('sapporo')">
+                <circle cx="216" cy="202" r="${isSel("sapporo") ? 15 : 11}" fill="#F2A497" stroke="#3E3A39" stroke-width="3.5" />
+                <circle cx="216" cy="202" r="4.5" fill="#FFFCF6" />
+                <rect x="155" y="148" width="96" height="36" rx="11" fill="${isSel("sapporo") ? "#F2A497" : "#F6D27A"}" stroke="#3E3A39" stroke-width="3" />
+                <text x="203" y="164" text-anchor="middle" font-size="12" font-weight="bold" fill="#3E3A39">★ 札幌 Sapporo</text>
+                <text x="203" y="177" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#3E3A39">住宿＆轉乘據點</text>
+              </g>
+
+              <!-- 互動重點車站：旭川 -->
+              <g class="rail-station-node" onclick="selectRailStation('asahikawa')">
+                <circle cx="348" cy="122" r="${isSel("asahikawa") ? 13 : 9.5}" fill="${isSel("asahikawa") ? "#F6D27A" : "#FFFCF6"}" stroke="#3E3A39" stroke-width="3" />
+                <circle cx="348" cy="122" r="4" fill="#3E3A39" />
+                <rect x="334" y="74" width="112" height="36" rx="10" fill="${isSel("asahikawa") ? "#F6D27A" : "#FFFCF6"}" stroke="#3E3A39" stroke-width="2.5" />
+                <text x="390" y="90" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3E3A39">旭川 Asahikawa</text>
+                <text x="390" y="103" text-anchor="middle" font-size="9.5" fill="#3E3A39">🐧 旭山動物園</text>
+              </g>
+
+              <!-- 互動重點車站：新千歲機場 CTS -->
+              <g class="rail-station-node" onclick="selectRailStation('cts')">
+                <circle cx="274" cy="248" r="${isSel("cts") ? 13 : 9.5}" fill="${isSel("cts") ? "#A8D3E6" : "#FFFCF6"}" stroke="#3E3A39" stroke-width="3" />
+                <circle cx="274" cy="248" r="4" fill="#3E3A39" />
+                <rect x="218" y="282" width="124" height="38" rx="11" fill="${isSel("cts") ? "#A8D3E6" : "#FFFCF6"}" stroke="#3E3A39" stroke-width="2.5" />
+                <text x="280" y="298" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3E3A39">✈️ 新千歲機場 CTS</text>
+                <text x="280" y="312" text-anchor="middle" font-size="9.5" fill="#3E3A39">快速 Airport 37 分</text>
+              </g>
+
+              <!-- 互動重點車站：TOMAMU -->
+              <g class="rail-station-node" onclick="selectRailStation('tomamu')">
+                <circle cx="366" cy="226" r="${isSel("tomamu") ? 13 : 9}" fill="${isSel("tomamu") ? "#B9DAA5" : "#FFFCF6"}" stroke="#3E3A39" stroke-width="3" />
+                <circle cx="366" cy="226" r="4" fill="#3E3A39" />
+                <rect x="352" y="242" width="108" height="36" rx="10" fill="${isSel("tomamu") ? "#B9DAA5" : "#FFFCF6"}" stroke="#3E3A39" stroke-width="2.5" />
+                <text x="406" y="258" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3E3A39">トマム TOMAMU</text>
+                <text x="406" y="271" text-anchor="middle" font-size="9.5" fill="#3E3A39">❄️ 愛絲冰城</text>
+              </g>
+
+              <!-- 底部互動提示條 -->
+              <rect x="14" y="344" width="612" height="28" rx="14" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="320" y="362" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3E3A39">
+                👆 點擊地圖上的車站圓點，查看搭乘時間與行程轉乘貼士！
+              </text>
+            </svg>
+          `;
+        } else {
+          const isSel = (id) => selectedRailStationId === id;
+          host.innerHTML = `
+            <svg viewBox="0 0 640 395" class="w-full h-auto block select-none" role="img" aria-label="札幌市區 JR 與地下鐵轉乘圖">
+              <!-- 背景格柵和紙底 -->
+              <rect x="8" y="8" width="624" height="379" rx="18" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
+
+              <!-- 圖例區（右上角） -->
+              <rect x="426" y="20" width="192" height="106" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="438" y="38" font-size="11.5" font-weight="bold" fill="#3E3A39">🚇 札幌軌道交通圖例</text>
+              <line x1="438" y1="53" x2="466" y2="53" stroke="#3E3A39" stroke-width="6" stroke-linecap="round" />
+              <line x1="438" y1="53" x2="466" y2="53" stroke="#FFFCF6" stroke-width="2.5" stroke-dasharray="5 4" />
+              <text x="474" y="57" font-size="10.5" font-weight="bold" fill="#3E3A39">JR 函館本線・千歲線</text>
+
+              <line x1="438" y1="72" x2="466" y2="72" stroke="#B9DAA5" stroke-width="6" stroke-linecap="round" />
+              <text x="474" y="76" font-size="10.5" font-weight="bold" fill="#3E3A39">地下鐵南北線（綠）</text>
+
+              <line x1="438" y1="91" x2="466" y2="91" stroke="#F2A497" stroke-width="6" stroke-linecap="round" />
+              <text x="474" y="95" font-size="10.5" font-weight="bold" fill="#3E3A39">地下鐵東西線（橙）</text>
+
+              <line x1="438" y1="110" x2="466" y2="110" stroke="#A8D3E6" stroke-width="6" stroke-linecap="round" />
+              <text x="474" y="114" font-size="10.5" font-weight="bold" fill="#3E3A39">地下鐵東豐線（藍）</text>
+
+              <!-- 1. JR 函館本線・千歲線（橫向黑白鐵道軌跡 y=104） -->
+              <line x1="56" y1="104" x2="404" y2="104" stroke="#3E3A39" stroke-width="10" stroke-linecap="round" />
+              <line x1="56" y1="104" x2="404" y2="104" stroke="#FFFCF6" stroke-width="4" stroke-dasharray="8 6" />
+              <text x="60" y="86" font-size="10.5" font-weight="bold" fill="#3E3A39">⬅ 往手稻・小樽</text>
+              <text x="328" y="86" font-size="10.5" font-weight="bold" fill="#3E3A39">往新千歲機場 ➡</text>
+
+              <!-- 2. 地下鐵南北線（縱向・綠線 #B9DAA5 x=255） -->
+              <line x1="255" y1="36" x2="255" y2="332" stroke="#3E3A39" stroke-width="11" stroke-linecap="round" />
+              <line x1="255" y1="36" x2="255" y2="332" stroke="#B9DAA5" stroke-width="6.5" stroke-linecap="round" />
+
+              <!-- 3. 地下鐵東豐線（縱向・水藍線 #A8D3E6 x=335） -->
+              <line x1="335" y1="36" x2="335" y2="332" stroke="#3E3A39" stroke-width="11" stroke-linecap="round" />
+              <line x1="335" y1="36" x2="335" y2="332" stroke="#A8D3E6" stroke-width="6.5" stroke-linecap="round" />
+
+              <!-- 4. 地下鐵東西線（橫向・橙珊瑚線 #F2A497 y=200） -->
+              <line x1="48" y1="200" x2="578" y2="200" stroke="#3E3A39" stroke-width="11" stroke-linecap="round" />
+              <line x1="48" y1="200" x2="578" y2="200" stroke="#F2A497" stroke-width="6.5" stroke-linecap="round" />
+
+              <!-- JR 沿線小站 -->
+              <circle cx="96" cy="104" r="5.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="96" y="124" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#3E3A39">琴似</text>
+
+              <circle cx="168" cy="104" r="5.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="168" y="124" text-anchor="middle" font-size="10.5" fill="#3E3A39">桑園</text>
+
+              <circle cx="392" cy="104" r="5.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="392" y="124" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#3E3A39">新札幌</text>
+
+              <!-- 南北線沿線小站 -->
+              <circle cx="255" cy="46" r="5.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="236" y="50" text-anchor="end" font-size="10" fill="#3E3A39">麻生</text>
+
+              <circle cx="255" cy="318" r="5.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="238" y="322" text-anchor="end" font-size="10" fill="#3E3A39">中島公園 / 真駒內</text>
+
+              <!-- 東豐線沿線小站 -->
+              <circle cx="335" cy="46" r="5.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="352" y="50" font-size="10" fill="#3E3A39">栄町</text>
+
+              <circle cx="335" cy="266" r="6.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="352" y="270" font-size="10.5" font-weight="bold" fill="#3E3A39">豊水すすきの</text>
+
+              <circle cx="335" cy="318" r="5.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="352" y="322" font-size="10" fill="#3E3A39">福住</text>
+
+              <!-- 東西線沿線小站 -->
+              <circle cx="62" cy="200" r="6.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="62" y="184" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#3E3A39">宮の沢</text>
+              <text x="62" y="220" text-anchor="middle" font-size="9" fill="#3E3A39">白色戀人公園</text>
+
+              <circle cx="436" cy="200" r="6.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="436" y="184" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#3E3A39">巴士中心前</text>
+              <text x="436" y="220" text-anchor="middle" font-size="9" fill="#3E3A39">🦀 二條市場</text>
+
+              <circle cx="556" cy="200" r="6.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="556" y="184" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#3E3A39">新さっぽろ</text>
+
+              <!-- 互動大站 1：JR 札幌站 ＆ 地下鐵さっぽろ站（共構長圓囊） -->
+              <g class="rail-station-node" onclick="selectRailStation('sapporo')">
+                <rect
+                  x="240"
+                  y="90"
+                  width="110"
+                  height="28"
+                  rx="14"
+                  fill="${isSel("sapporo") ? "#F6D27A" : "#FFFCF6"}"
+                  stroke="#3E3A39"
+                  stroke-width="3.5"
+                />
+                <text x="295" y="108" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3E3A39">JR 札幌 / さっぽろ</text>
+              </g>
+
+              <!-- 互動大站 2：円山公園站（北海道神宮） -->
+              <g class="rail-station-node" onclick="selectRailStation('maruyama')">
+                <circle cx="152" cy="200" r="${isSel("maruyama") ? 13 : 9.5}" fill="${isSel("maruyama") ? "#F2A497" : "#FFFCF6"}" stroke="#3E3A39" stroke-width="3" />
+                <circle cx="152" cy="200" r="4" fill="#3E3A39" />
+                <rect x="104" y="216" width="96" height="34" rx="10" fill="${isSel("maruyama") ? "#F2A497" : "#FFFCF6"}" stroke="#3E3A39" stroke-width="2.5" />
+                <text x="152" y="231" text-anchor="middle" font-size="11" font-weight="bold" fill="#3E3A39">円山公園 T06</text>
+                <text x="152" y="244" text-anchor="middle" font-size="9.5" fill="#3E3A39">⛩️ 北海道神宮</text>
+              </g>
+
+              <!-- 互動大站 3：大通站（三線共構雪祭主會場） -->
+              <g class="rail-station-node" onclick="selectRailStation('odori')">
+                <rect
+                  x="240"
+                  y="186"
+                  width="110"
+                  height="28"
+                  rx="14"
+                  fill="${isSel("odori") ? "#F6D27A" : "#FFFCF6"}"
+                  stroke="#3E3A39"
+                  stroke-width="3.5"
+                />
+                <text x="295" y="204" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3E3A39">大通（雪祭會場）</text>
+              </g>
+
+              <!-- 互動大站 4：すすきの 薄野站（酒店據點） -->
+              <g class="rail-station-node" onclick="selectRailStation('susukino')">
+                <circle cx="255" cy="266" r="${isSel("susukino") ? 14 : 10.5}" fill="#F2A497" stroke="#3E3A39" stroke-width="3.5" />
+                <circle cx="255" cy="266" r="4.5" fill="#FFFCF6" />
+                <rect x="52" y="248" width="184" height="40" rx="12" fill="${isSel("susukino") ? "#F2A497" : "#F6D27A"}" stroke="#3E3A39" stroke-width="3" />
+                <text x="144" y="265" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3E3A39">🏨 すすきの 薄野 N08</text>
+                <text x="144" y="280" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#3E3A39">KOKO HOTEL 住宿＆冰雕</text>
+              </g>
+
+              <!-- 底部互動提示條 -->
+              <rect x="20" y="348" width="600" height="28" rx="14" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5" />
+              <text x="320" y="366" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3E3A39">
+                👆 點擊札幌、大通、薄野或円山公園站，查看地下鐵轉乘與行程提示！
+              </text>
+            </svg>
+          `;
+        }
+      }
+
+      function renderRailStationCard() {
+        const container = document.getElementById("railStationCard");
+        if (!container) return;
+
+        const st =
+          RAIL_STATIONS_INFO[selectedRailStationId] ||
+          RAIL_STATIONS_INFO.sapporo;
+
+        container.innerHTML = `
+          <div class="ehon-card-sm bg-yamabuki/25 p-4 anim-pop">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+              <span class="ehon-pill ${st.badgeColor} px-2.5 py-0.5 text-xs font-bold">
+                🚉 ${escapeHtml(st.badge)}
+              </span>
+              <span class="ehon-pill bg-washi px-2.5 py-0.5 text-[11px] font-bold">
+                📅 ${escapeHtml(st.days)}
+              </span>
+            </div>
+
+            <h4 class="text-base sm:text-lg font-bold mb-1.5">
+              ${escapeHtml(st.name)}
+            </h4>
+
+            <div class="bg-washi border-2 border-ink/30 rounded-2xl px-3 py-1.5 text-xs font-bold mb-2">
+              ⏱️ 車程參考：${escapeHtml(st.travelTime)}
+            </div>
+
+            <p class="text-xs sm:text-sm text-ink/90 leading-relaxed">
+              💡 ${escapeHtml(st.tip)}
+            </p>
+          </div>
+        `;
+      }
+
       function escapeHtml(str) {
         const div = document.createElement("div");
         div.textContent = str;
@@ -4271,6 +4932,8 @@
         renderPrepExpenseSection();
         renderExpenseOverview();
         renderChecklists();
+        renderRailMapSvg();
+        renderRailStationCard();
       });
     </script>
   </body>
