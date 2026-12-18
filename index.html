@@ -2367,11 +2367,11 @@
         {
           day: 8,
           dateLabel: "2/7 (日)",
-          title: "美食＋購物・大丸藤井 Central",
-          passBadge: "🛍️ 文具控＆伴手禮採買日",
+          title: "美食＋購物・大丸藤井 Central＆PARCO",
+          passBadge: "🛍️ 文具控＆角落生物採買日",
           passColor: "bg-yamabuki",
           summary:
-            "白天朝聖北海道最大文具店「大丸藤井 Central」，搭配札幌市區美食與伴手禮最後採買。",
+            "白天連逛相鄰的「大丸藤井 Central」與「札幌 PARCO 角落生物專賣店」，下午搭配二條市場美食與札幌站伴手禮最後採買。",
           svgIcon: `
           <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0 anim-wobble" aria-hidden="true">
             <circle cx="32" cy="32" r="28" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/>
@@ -2383,7 +2383,7 @@
           events: [
             {
               id: "d8-e1",
-              time: "10:00 – 12:30",
+              time: "10:00 – 12:00",
               place: "大丸藤井 Central（北海道最大文具店）",
               address: "北海道札幌市中央區南1條西3丁目2",
               mapUrl:
@@ -2395,19 +2395,31 @@
             },
             {
               id: "d8-e2",
-              time: "13:00 – 15:00",
+              time: "12:00 – 13:15",
+              place: "札幌 PARCO（Rilakkuma Store ＆ Sumikkogurashi Shop）",
+              address: "北海道札幌市中央區南1條西3丁目3（札幌 PARCO 7F）",
+              mapUrl:
+                "https://www.google.com/maps/search/?api=1&query=Sapporo+PARCO",
+              transport: "步行 1 分鐘（就在大丸藤井隔壁）",
+              transportColor: "bg-yamabuki",
+              mustGo: true,
+              tip: "主打 San-X 角落生物與拉拉熊周邊，可找北海道限定款式，買完還可順道逛同棟其他品牌或角色專櫃。",
+            },
+            {
+              id: "d8-e3",
+              time: "13:30 – 15:15",
               place: "二條市場／大通周邊海鮮丼或湯咖哩午餐",
               address: "北海道札幌市中央區南3條東1～2丁目（二條市場）",
               mapUrl:
                 "https://www.google.com/maps/search/?api=1&query=Nijo+Market+Sapporo",
-              transport: "步行",
+              transport: "步行約 8–10 分鐘",
               transportColor: "bg-yamabuki",
               mustGo: false,
-              tip: "從大丸藤井 Central 步行約 8 分鐘可達二條市場，亦可於大通百貨美食街用餐。",
+              tip: "從 PARCO 步行約 8–10 分鐘可達二條市場，或直接留在 PARCO／大通周邊百貨美食街用餐。",
             },
             {
-              id: "d8-e3",
-              time: "15:30 – 21:00",
+              id: "d8-e4",
+              time: "15:45 – 21:00",
               place:
                 "JR 札幌站商圈（Stellar Place / 大丸百貨）・狸小路補貨與整理行李",
               address: "北海道札幌市中央區北5條西2～4丁目",
@@ -2545,6 +2557,61 @@
           address: "北海道小樽市堺町7-16",
           mapUrl: "https://maps.google.com/?q=LeTAO+Main+Store+Otaru",
           note: "兩間店就在堺町通對面，泡芙下午容易售罄建議早點買。",
+        },
+        {
+          id: "rest-7",
+          name: "札幌螃蟹本家 札幌站前本店（札幌かに本家）",
+          area: "札幌",
+          category: "海鮮/壽司",
+          dish: "帝王蟹與松葉蟹會席（蟹刺身、水煮蟹、烤蟹腳、蟹肉雜炊）",
+          hours: "11:30–22:00｜約 ¥10,000–¥20,000（午間套餐較划算）",
+          address: "北海道札幌市中央區北3條西2丁目1-18",
+          mapUrl: "https://maps.google.com/?q=Sapporo+Kani+Honke+Station",
+          note: "老字號獨立包廂蟹料理名店，離 JR 札幌站步行 5 分鐘。雪祭旺季極易滿座，建議提早於官網預約。",
+        },
+        {
+          id: "rest-8",
+          name: "根室花丸（回転寿司 根室花まる）JR塔 Stellar Place 店",
+          area: "札幌",
+          category: "海鮮/壽司",
+          dish: "雙層帆立貝（二階建てほたて）、炙燒鰭邊肉、根室花咲蟹鐵砲汁",
+          hours: "11:00–22:00｜約 ¥2,500–¥4,000",
+          address: "北海道札幌市中央區北5條西2丁目 JRタワー ステラプレイス 6F",
+          mapUrl: "https://maps.google.com/?q=Nemuro+Hanamaru+Stellar+Place",
+          note: "札幌人氣最高迴轉壽司，建議先抽號碼牌再去逛街或買伴手禮，叫號前返回即可。",
+        },
+        {
+          id: "rest-9",
+          name: "達摩 成吉思汗烤肉（成吉思汗だるま 本店）",
+          area: "札幌",
+          category: "燒肉",
+          dish: "炭火烤羊肉（ジンギスカン）、上肉、蔥飯",
+          hours: "17:00–23:00｜約 ¥3,500–¥5,000",
+          address: "北海道札幌市中央區南5條西4丁目 クリスタルビル 1F",
+          mapUrl: "https://maps.google.com/?q=Daruma+Honten+Sapporo",
+          note: "薄野必試炭火烤羊肉，幾乎無羊羶味且醬汁香濃；建議避開尖峰時段或前往鄰近分店（如 4.4 店 / 6.4 店）。",
+        },
+        {
+          id: "rest-10",
+          name: "麵屋 彩未（麺屋 彩未）",
+          area: "札幌",
+          category: "拉麵",
+          dish: "味噌拉麵（味噌らーめん）",
+          hours: "11:00–15:15, 17:00–19:30（週一公休）｜約 ¥1,000",
+          address: "北海道札幌市豐平區美園10條5丁目3-12",
+          mapUrl: "https://maps.google.com/?q=Menya+Saimi+Sapporo",
+          note: "常年霸榜札幌第一名的味噌拉麵，湯頭香醇帶薑泥提味不死鹹。建議搭地鐵東豐線至「美園站」步行前往。",
+        },
+        {
+          id: "rest-11",
+          name: "二條市場 丼兵衛（海鮮処 丼兵衛）",
+          area: "札幌",
+          category: "海鮮/壽司",
+          dish: "海膽鮭魚卵干貝丼、迷你海鮮丼套餐",
+          hours: "07:00–13:30｜約 ¥2,500–¥4,500",
+          address: "北海道札幌市中央區南3條東2丁目 二條市場內",
+          mapUrl: "https://maps.google.com/?q=Donbei+Nijo+Market+Sapporo",
+          note: "主打高 CP 值新鮮海鮮丼，早餐或早午餐時段常排隊，適合安排在 Day 8 逛大丸藤井與 PARCO 前後。",
         },
       ];
 
