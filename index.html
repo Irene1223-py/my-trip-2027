@@ -3682,25 +3682,28 @@
 
           contentContainer.innerHTML = `
             <div class="${animate ? "anim-pop" : ""}">
-              <div class="ehon-card-sm bg-mizu/30 p-4 mb-4 flex items-start sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                  ${dayObj.svgIcon}
-                  <div class="flex-1 min-w-0">
-                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <div class="ehon-card-sm bg-mizu/30 p-4 mb-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    ${dayObj.svgIcon}
+                    <div class="flex flex-wrap items-center gap-1.5 min-w-0">
                       <span class="ehon-pill bg-washi px-2.5 py-0.5 text-xs font-bold">Day ${dayObj.day}・${dayObj.dateLabel}</span>
                       <span class="ehon-pill ${dayObj.passColor} px-2.5 py-0.5 text-[11px] font-bold">${dayObj.passBadge}</span>
                     </div>
-                    <h3 class="text-lg sm:text-xl font-bold">${Utils.escapeHtml(dayObj.title)}</h3>
-                    <p class="text-xs mt-1 leading-relaxed">${Utils.escapeHtml(dayObj.summary)}</p>
                   </div>
+                  <button
+                    type="button"
+                    onclick="ItineraryModule.openAddForm()"
+                    class="ehon-btn bg-yamabuki hover:bg-coral px-3 py-1.5 text-xs font-bold shrink-0"
+                  >
+                    ＋ 臨時景點
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onclick="ItineraryModule.openAddForm()"
-                  class="ehon-btn bg-yamabuki hover:bg-coral px-3 py-1.5 text-xs font-bold shrink-0"
-                >
-                  ＋ 臨時景點
-                </button>
+
+                <div class="min-w-0">
+                  <h3 class="text-lg sm:text-xl font-bold leading-snug break-words">${Utils.escapeHtml(dayObj.title)}</h3>
+                  <p class="text-xs mt-1 leading-relaxed break-words">${Utils.escapeHtml(dayObj.summary)}</p>
+                </div>
               </div>
 
               ${this.buildEditorHtml(editingSpot)}
