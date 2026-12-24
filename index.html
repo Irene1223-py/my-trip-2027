@@ -127,7 +127,48 @@
       .rail-station-node:hover {
         filter: brightness(1.03);
       }
+      /* ==========================================================================
+   4.5. EKI-STAMP (駅スタンプ) INK BADGES & THUD ANIMATION
+   ========================================================================== */
+      .eki-stamp-badge {
+        position: absolute;
+        right: 14px;
+        bottom: 10px;
+        pointer-events: none;
+        opacity: 0.78;
+        transform: rotate(-11deg);
+        mix-blend-mode: multiply;
+        z-index: 2;
+      }
 
+      @keyframes stampThud {
+        0% {
+          opacity: 0;
+          transform: scale(2.1) rotate(-24deg);
+          filter: blur(1px);
+        }
+        65% {
+          opacity: 0.92;
+          transform: scale(0.9) rotate(-9deg);
+          filter: blur(0px);
+        }
+        82% {
+          transform: scale(1.06) rotate(-12deg);
+        }
+        100% {
+          opacity: 0.78;
+          transform: scale(1) rotate(-11deg);
+        }
+      }
+
+      .anim-stamp-thud {
+        animation: stampThud 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .stamp-btn-active {
+        background-color: #f2a497 !important;
+        color: #3e3a39;
+      }
       /* ==========================================================================
          5. ANIMATIONS & ACCESSIBILITY (繪本微動畫與動態減弱設定)
          ========================================================================== */
@@ -1906,6 +1947,7 @@
           RESTAURANTS: "hokkaido_2027_restaurants_v1",
           CHECKLISTS: "hokkaido_2027_checklists_v1",
           EXPENSES: "hokkaido_2027_expenses_v1",
+          STAMPS: "hokkaido_2027_ekistamps_v1",
           RATE: "hokkaido_2027_jpy_rate_v1",
           GAS_URL: "hokkaido_2027_gas_url_v1",
           LAST_SYNC: "hokkaido_2027_last_sync_v1",
@@ -3391,6 +3433,129 @@
           this.renderAll();
         },
       };
+      /**
+       * ========================================================================
+       * MODULE 2.5: EKI-STAMP (駅スタンプ) CHECK-IN & SOUND MODULE
+       * ========================================================================
+       */
+      const EkiStampModule = {
+        stamps: {},
+        lastStampedId: null,
+
+        init() {
+          this.stamps = StorageService.getJson(
+            APP_CONFIG.STORAGE_KEYS.STAMPS,
+            {},
+          );
+        },
+
+        save() {
+          StorageService.setJson(APP_CONFIG.STORAGE_KEYS.STAMPS, this.stamps);
+        },
+
+        playThudSound() {
+          try {
+            const ctx = new (
+              window.AudioContext || window.webkitAudioContext
+            )();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(145, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(
+              48,
+              ctx.currentTime + 0.11,
+            );
+            gain.gain.setValueAtTime(0.28, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(
+              0.001,
+              ctx.currentTime + 0.13,
+            );
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.14);
+          } catch (e) {}
+        },
+
+        toggle(eventId) {
+          if (this.stamps[eventId]) {
+            delete this.stamps[eventId];
+            this.lastStampedId = null;
+          } else {
+            const now = new Date();
+            const dateStr = `${now.getMonth() + 1}/${now.getDate()}`;
+            this.stamps[eventId] = { stampedAt: dateStr };
+            this.lastStampedId = eventId;
+            this.playThudSound();
+          }
+          this.save();
+          ItineraryModule.renderContent(false);
+        },
+
+        getMotif(placeText) {
+          const text = String(placeText || "");
+          if (/神宮|鳥居/.test(text)) {
+            return {
+              color: "#C85A48",
+              label: "參拜紀念",
+              svg: `<path d="M16 24 Q32 28 48 24 M20 31 H44 M23 26 V46 M41 26 V46" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/>`,
+            };
+          }
+          if (/動物園|企鵝/.test(text)) {
+            return {
+              color: "#2F6F8F",
+              label: "旭川紀念",
+              svg: `<ellipse cx="32" cy="36" rx="8" ry="10" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="23" r="5.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M36 23 L41 25 L36 27" stroke="currentColor" stroke-width="2" fill="none"/>`,
+            };
+          }
+          if (/小樽|運河|雪燈/.test(text)) {
+            return {
+              color: "#C27D2C",
+              label: "小樽雪燈",
+              svg: `<rect x="24" y="22" width="16" height="19" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M32 27 Q35 31 32 35 Q29 31 32 27 Z" fill="currentColor"/><line x1="22" y1="43" x2="42" y2="43" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>`,
+            };
+          }
+          if (/滑雪|手稻/.test(text)) {
+            return {
+              color: "#4B8B6F",
+              label: "滑雪達成",
+              svg: `<line x1="22" y1="18" x2="40" y2="46" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><line x1="28" y1="18" x2="46" y2="46" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><line x1="18" y1="30" x2="44" y2="26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
+            };
+          }
+          if (/雪祭|冰城|冰濤|雪地/.test(text)) {
+            return {
+              color: "#3B7A9E",
+              label: "雪國限定",
+              svg: `<g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="32" y1="18" x2="32" y2="46"/><line x1="18" y1="32" x2="46" y2="32"/><line x1="22" y1="22" x2="42" y2="42"/><line x1="42" y1="22" x2="22" y2="42"/></g>`,
+            };
+          }
+          return {
+            color: "#B85C50",
+            label: "到此一遊",
+            svg: `<path d="M32 19 L35 28 L44 28 L37 33 L39 42 L32 37 L25 42 L27 33 L20 28 L29 28 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>`,
+          };
+        },
+
+        renderBadgeHtml(ev) {
+          const record = this.stamps[ev.id];
+          if (!record) return "";
+          const motif = this.getMotif(ev.place);
+          const animClass =
+            this.lastStampedId === ev.id ? "anim-stamp-thud" : "";
+          return `
+            <div class="eki-stamp-badge ${animClass}" style="color: ${motif.color};" aria-label="已蓋紀念章">
+              <svg viewBox="0 0 64 64" class="w-16 h-16 sm:w-[70px] sm:h-[70px]">
+                <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2.8" stroke-dasharray="4 2"/>
+                <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                ${motif.svg}
+                <text x="32" y="15.5" text-anchor="middle" font-size="7" font-weight="bold" fill="currentColor">${motif.label}</text>
+                <text x="32" y="54" text-anchor="middle" font-size="7.5" font-weight="bold" fill="currentColor">${Utils.escapeHtml(record.stampedAt)}</text>
+              </svg>
+            </div>
+          `;
+        },
+      };
 
       /**
        * ========================================================================
@@ -3714,7 +3879,7 @@
                   ${!isLast ? '<div class="absolute left-[9px] top-5 bottom-0 w-[3px] bg-ink"></div>' : ""}
                   <div class="absolute left-0 top-1.5 w-[21px] h-[21px] rounded-full border-[3px] border-ink ${ev.mustGo ? "bg-coral" : "bg-yamabuki"}"></div>
 
-                  <div class="ehon-card-sm bg-washi p-3.5">
+                  <div class="ehon-card-sm bg-washi p-3.5 relative overflow-hidden">
                     <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
                       <span class="text-xs sm:text-sm font-bold bg-yamabuki/55 px-2.5 py-0.5 rounded-full border-2 border-ink">
                         🕒 ${Utils.escapeHtml(ev.time)}
@@ -3742,6 +3907,14 @@
                         >
                           刪除
                         </button>
+                        <button
+  type="button"
+  onclick="EkiStampModule.toggle('${ev.id}')"
+  class="px-2 py-0.5 rounded-full border-2 border-ink ${EkiStampModule.stamps[ev.id] ? "stamp-btn-active" : "bg-mizu/55 hover:bg-yamabuki"} text-[11px] font-bold"
+>
+  ${EkiStampModule.stamps[ev.id] ? "💮 已蓋章" : "💮 蓋章"}
+</button>
+                        
                       </div>
                     </div>
 
@@ -5591,6 +5764,7 @@
       window.addEventListener("DOMContentLoaded", () => {
         ClockModule.init();
         FxCalculatorModule.renderAll();
+        EkiStampModule.init();
         ItineraryModule.init();
         RestaurantModule.init();
         ChecklistModule.init();
