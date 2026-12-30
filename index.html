@@ -3572,6 +3572,29 @@
           this.renderContent(false);
         },
 
+        openToday() {
+          const dayMs = 24 * 60 * 60 * 1000;
+          const japanOffsetMs = 9 * 60 * 60 * 1000;
+          const today = Math.floor((Date.now() + japanOffsetMs) / dayMs);
+          const departureDay = Math.floor(
+            (APP_CONFIG.DEPARTURE_TIMESTAMP + japanOffsetMs) / dayMs,
+          );
+          const dayNum = today - departureDay + 1;
+          if (!AppState.itinerary.some((day) => day.day === dayNum)) return;
+
+          this.selectDay(dayNum);
+          NavigationModule.switchTab("itinerary");
+
+          const tabs = document.getElementById("dayTabs");
+          const selected = tabs && tabs.querySelector('[aria-selected="true"]');
+          if (selected) {
+            tabs.scrollLeft +=
+              selected.getBoundingClientRect().left -
+              tabs.getBoundingClientRect().left -
+              (tabs.clientWidth - selected.clientWidth) / 2;
+          }
+        },
+
         load() {
           const fresh = Utils.clone(DEFAULT_ITINERARY_DATA);
           const parsed = StorageService.getJson(
@@ -5771,6 +5794,7 @@
         ExpenseModule.init();
         FestivalGuideModule.init();
         InfoMapModule.init();
+        ItineraryModule.openToday();
       });
     </script>
   </body>
