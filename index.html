@@ -3325,7 +3325,7 @@
           if (expHost) expHost.innerHTML = this.buildHtml("fx-exp");
         },
 
-        buildHtml(idPrefix) {
+        getDisplayValues() {
           const rate = AppState.jpyRate;
           const hkdComputed =
             this.lastEditedSide === "JPY"
@@ -3343,6 +3343,26 @@
                 ? ""
                 : Math.round((parseFloat(this.quickHkdValue) / rate) * 100);
 
+          return { jpy: jpyDisplayVal, hkd: hkdComputed };
+        },
+
+        updateAll(sourceInput = null) {
+          const values = this.getDisplayValues();
+          ["fx-home", "fx-exp"].forEach((idPrefix) => {
+            const rateLabel = document.getElementById(`${idPrefix}-rate`);
+            if (rateLabel) rateLabel.textContent = AppState.jpyRate;
+
+            ["jpy", "hkd"].forEach((currency) => {
+              const input = document.getElementById(`${idPrefix}-${currency}`);
+              if (input && input !== sourceInput) {
+                input.value = values[currency];
+              }
+            });
+          });
+        },
+
+        buildHtml(idPrefix) {
+          const { jpy, hkd } = this.getDisplayValues();
           const presets = [500, 1000, 3000, 5000, 10000];
 
           return `
@@ -3352,7 +3372,7 @@
                   <span class="text-xl" aria-hidden="true">🧮</span>
                   <div>
                     <h3 class="text-base sm:text-lg font-bold">日圓 ⇄ 港元快速換算</h3>
-                    <p class="text-[11px] text-ink/80">目前匯率：100 JPY = ${rate} HKD（輸入任一邊即時換算）</p>
+                    <p class="text-[11px] text-ink/80">目前匯率：100 JPY = <span id="${idPrefix}-rate">${AppState.jpyRate}</span> HKD（輸入任一邊即時換算）</p>
                   </div>
                 </div>
                 <button
@@ -3373,8 +3393,8 @@
                     min="0"
                     step="any"
                     placeholder="輸入日圓"
-                    value="${jpyDisplayVal}"
-                    oninput="FxCalculatorModule.onInput('JPY', this.value)"
+                    value="${jpy}"
+                    oninput="FxCalculatorModule.onInput('JPY', this.value, this)"
                     class="w-full bg-yamabuki/15 border-2 border-ink rounded-2xl px-3 py-1.5 text-lg font-bold focus:outline-none focus:bg-yamabuki/35"
                   />
                 </div>
@@ -3387,8 +3407,8 @@
                     min="0"
                     step="any"
                     placeholder="輸入港幣"
-                    value="${hkdComputed}"
-                    oninput="FxCalculatorModule.onInput('HKD', this.value)"
+                    value="${hkd}"
+                    oninput="FxCalculatorModule.onInput('HKD', this.value, this)"
                     class="w-full bg-mizu/20 border-2 border-ink rounded-2xl px-3 py-1.5 text-lg font-bold focus:outline-none focus:bg-mizu/40"
                   />
                 </div>
@@ -3414,24 +3434,24 @@
           `;
         },
 
-        onInput(side, rawVal) {
+        onInput(side, rawVal, sourceInput) {
           this.lastEditedSide = side;
           if (side === "JPY") this.quickJpyValue = rawVal;
           else this.quickHkdValue = rawVal;
-          this.renderAll();
+          this.updateAll(sourceInput);
         },
 
         setPreset(amount) {
           this.lastEditedSide = "JPY";
           this.quickJpyValue = amount;
-          this.renderAll();
+          this.updateAll();
         },
 
         clear() {
           this.lastEditedSide = "JPY";
           this.quickJpyValue = "";
           this.quickHkdValue = "";
-          this.renderAll();
+          this.updateAll();
         },
       };
       /**
@@ -4645,7 +4665,7 @@
               if (!isNaN(val) && val > 0) {
                 AppState.jpyRate = val;
                 StorageService.setString(APP_CONFIG.STORAGE_KEYS.RATE, val);
-                FxCalculatorModule.renderAll();
+                FxCalculatorModule.updateAll();
                 this.renderDaySection(false);
                 this.renderPrepSection();
                 this.renderOverview();
